@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-label="A round reads about 1.2 times a plain step&#x27;s bytes on both models; only on busy meetings does its time follow">
+  <rect width="800" height="440" fill="#F8FAFC"/>
+  <text x="24.0" y="30.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0F172A" text-anchor="start">How much of a step and a round is reading memory</text>
+  <text x="24.0" y="50.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">Median wall time on one H200; bytes from the model shapes in bf16; each model on its own time scale</text>
+  <rect x="24.0" y="66.0" width="14.0" height="12.0" rx="3" fill="#2B52D6"/>
+  <text x="44.0" y="76.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">reading memory: the least time its bytes can take at the H200&#x27;s 4.8 TB/s</text>
+  <rect x="24.0" y="88.0" width="14.0" height="12.0" rx="3" fill="#94A3B8"/>
+  <text x="44.0" y="98.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">everything else: compute, kernel launches, host work, reads slower than peak</text>
+  <text x="590.0" y="140.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">GB read</text>
+  <text x="662.0" y="140.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">Tokens</text>
+  <text x="734.0" y="140.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">Decode speedup</text>
+  <text x="24.0" y="140.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">Qwen3-ASR, short clips</text>
+  <line x1="210.0" y1="148.0" x2="210.0" y2="246.0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="210.0" y="262.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">0 ms</text>
+  <line x1="310.0" y1="148.0" x2="310.0" y2="246.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="310.0" y="262.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">2 ms</text>
+  <line x1="410.0" y1="148.0" x2="410.0" y2="246.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="410.0" y="262.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">4 ms</text>
+  <line x1="510.0" y1="148.0" x2="510.0" y2="246.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="510.0" y="262.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">6 ms</text>
+  <text x="24.0" y="166.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">1 request</text>
+  <text x="200.0" y="166.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="end">plain step</text>
+  <text x="200.0" y="186.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="end">draft round</text>
+  <rect x="210.5" y="155.0" width="34.9" height="14.0" rx="3" fill="#2B52D6"/>
+  <rect x="246.4" y="155.0" width="39.1" height="14.0" rx="3" fill="#94A3B8"/>
+  <text x="294.0" y="166.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">1.5 ms</text>
+  <rect x="210.5" y="175.0" width="42.4" height="14.0" rx="3" fill="#2B52D6"/>
+  <rect x="253.9" y="175.0" width="109.1" height="14.0" rx="3" fill="#94A3B8"/>
+  <text x="371.5" y="186.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">3.1 ms</text>
+  <text x="590.0" y="166.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">3.5</text>
+  <text x="590.0" y="186.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">4.2</text>
+  <text x="662.0" y="166.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">1</text>
+  <text x="662.0" y="186.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">4.5</text>
+  <text x="734.0" y="186.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">2.2x</text>
+  <text x="24.0" y="216.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">9-16 at once</text>
+  <text x="200.0" y="216.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="end">plain step</text>
+  <text x="200.0" y="236.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="end">draft round</text>
+  <rect x="210.5" y="205.0" width="36.5" height="14.0" rx="3" fill="#2B52D6"/>
+  <rect x="248.0" y="205.0" width="49.5" height="14.0" rx="3" fill="#94A3B8"/>
+  <text x="306.0" y="216.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">1.8 ms</text>
+  <rect x="210.5" y="225.0" width="44.5" height="14.0" rx="3" fill="#2B52D6"/>
+  <rect x="256.0" y="225.0" width="229.0" height="14.0" rx="3" fill="#94A3B8"/>
+  <text x="493.5" y="236.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">5.5 ms</text>
+  <text x="590.0" y="216.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">3.6</text>
+  <text x="590.0" y="236.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">4.4</text>
+  <text x="662.0" y="216.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">1</text>
+  <text x="662.0" y="236.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">4.5</text>
+  <text x="734.0" y="236.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">1.4x</text>
+  <text x="24.0" y="300.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">MOSS-TD, meetings</text>
+  <line x1="210.0" y1="308.0" x2="210.0" y2="406.0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="210.0" y="422.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">0 ms</text>
+  <line x1="270.0" y1="308.0" x2="270.0" y2="406.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="270.0" y="422.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">5 ms</text>
+  <line x1="330.0" y1="308.0" x2="330.0" y2="406.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="330.0" y="422.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">10 ms</text>
+  <line x1="390.0" y1="308.0" x2="390.0" y2="406.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="390.0" y="422.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">15 ms</text>
+  <line x1="450.0" y1="308.0" x2="450.0" y2="406.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="450.0" y="422.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">20 ms</text>
+  <line x1="510.0" y1="308.0" x2="510.0" y2="406.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="510.0" y="422.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">25 ms</text>
+  <text x="24.0" y="326.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">1 request</text>
+  <text x="200.0" y="326.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="end">plain step</text>
+  <text x="200.0" y="346.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="end">draft round</text>
+  <rect x="210.5" y="315.0" width="12.6" height="14.0" rx="3" fill="#2B52D6"/>
+  <rect x="224.1" y="315.0" width="10.1" height="14.0" rx="3" fill="#94A3B8"/>
+  <text x="242.7" y="326.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">2.1 ms</text>
+  <rect x="210.5" y="335.0" width="15.2" height="14.0" rx="3" fill="#2B52D6"/>
+  <rect x="226.7" y="335.0" width="31.3" height="14.0" rx="3" fill="#94A3B8"/>
+  <text x="266.5" y="346.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">4.0 ms</text>
+  <text x="590.0" y="326.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">5.5</text>
+  <text x="590.0" y="346.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">6.5</text>
+  <text x="662.0" y="326.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">1</text>
+  <text x="662.0" y="346.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">5.1</text>
+  <text x="734.0" y="346.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">2.6x</text>
+  <text x="24.0" y="376.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start">9-16 at once</text>
+  <text x="200.0" y="376.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="end">plain step</text>
+  <text x="200.0" y="396.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="end">draft round</text>
+  <rect x="210.5" y="365.0" width="169.8" height="14.0" rx="3" fill="#2B52D6"/>
+  <rect x="381.2" y="365.0" width="24.0" height="14.0" rx="3" fill="#94A3B8"/>
+  <text x="413.7" y="376.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">16.3 ms</text>
+  <rect x="210.5" y="385.0" width="201.5" height="14.0" rx="3" fill="#2B52D6"/>
+  <rect x="413.0" y="385.0" width="45.4" height="14.0" rx="3" fill="#94A3B8"/>
+  <text x="466.9" y="396.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0F172A" text-anchor="start">20.7 ms</text>
+  <text x="590.0" y="376.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">68</text>
+  <text x="590.0" y="396.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">81</text>
+  <text x="662.0" y="376.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">1</text>
+  <text x="662.0" y="396.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="middle">5.2</text>
+  <text x="734.0" y="396.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">4.1x</text>
+</svg>

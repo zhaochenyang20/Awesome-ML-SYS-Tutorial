@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 314" role="img" aria-label="MOSS-TD meetings and Whisper stay mostly decoding under load, while Qwen3-ASR falls from 70% to 38%">
+  <rect width="800" height="314" fill="#F8FAFC"/>
+  <text x="24.0" y="30.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0F172A" text-anchor="start">Share of request time spent decoding</text>
+  <text x="24.0" y="50.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">No draft, one H200; decoding is the time after the first streamed text</text>
+  <circle cx="30.0" cy="74.0" r="6" fill="#2B52D6" fill-opacity="0.35"/>
+  <text x="42.0" y="78.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">1 request</text>
+  <circle cx="140.0" cy="74.0" r="6" fill="#2B52D6"/>
+  <text x="152.0" y="78.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">16 requests at once</text>
+  <line x1="200.0" y1="94.0" x2="200.0" y2="278.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="200.0" y="294.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">0%</text>
+  <line x1="335.0" y1="94.0" x2="335.0" y2="278.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="335.0" y="294.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">25%</text>
+  <line x1="470.0" y1="94.0" x2="470.0" y2="278.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="470.0" y="294.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">50%</text>
+  <line x1="605.0" y1="94.0" x2="605.0" y2="278.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="605.0" y="294.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">75%</text>
+  <line x1="740.0" y1="94.0" x2="740.0" y2="278.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="740.0" y="294.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">100%</text>
+  <text x="184.0" y="116.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="end">MOSS-TD, meetings</text>
+  <line x1="702.2" y1="112.0" x2="729.2" y2="112.0" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="702.2" cy="112.0" r="6" fill="#2B52D6" fill-opacity="0.35"/>
+  <circle cx="729.2" cy="112.0" r="6" fill="#2B52D6"/>
+  <text x="690.2" y="116.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="end">93%</text>
+  <text x="741.2" y="116.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="start">98%</text>
+  <text x="184.0" y="154.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="end">Whisper large-v3</text>
+  <line x1="588.8" y1="150.0" x2="642.8" y2="150.0" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="588.8" cy="150.0" r="6" fill="#2B52D6" fill-opacity="0.35"/>
+  <circle cx="642.8" cy="150.0" r="6" fill="#2B52D6"/>
+  <text x="576.8" y="154.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="end">72%</text>
+  <text x="654.8" y="154.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="start">82%</text>
+  <text x="184.0" y="192.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="end">ARK-ASR-3B</text>
+  <line x1="524.0" y1="188.0" x2="588.8" y2="188.0" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="588.8" cy="188.0" r="6" fill="#2B52D6" fill-opacity="0.35"/>
+  <circle cx="524.0" cy="188.0" r="6" fill="#2B52D6"/>
+  <text x="600.8" y="192.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">72%</text>
+  <text x="512.0" y="192.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="end">60%</text>
+  <text x="184.0" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="end">Fun-ASR-Nano</text>
+  <line x1="502.4" y1="226.0" x2="502.4" y2="226.0" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="502.4" cy="226.0" r="6" fill="#2B52D6" fill-opacity="0.35"/>
+  <circle cx="502.4" cy="226.0" r="6" fill="#2B52D6"/>
+  <text x="514.4" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">56% at both</text>
+  <text x="184.0" y="268.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="end">Qwen3-ASR-1.7B</text>
+  <line x1="405.2" y1="264.0" x2="578.0" y2="264.0" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="578.0" cy="264.0" r="6" fill="#2B52D6" fill-opacity="0.35"/>
+  <circle cx="405.2" cy="264.0" r="6" fill="#2B52D6"/>
+  <text x="590.0" y="268.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">70%</text>
+  <text x="393.2" y="268.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="end">38%</text>
+</svg>
