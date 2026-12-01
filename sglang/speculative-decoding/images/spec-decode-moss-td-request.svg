@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" role="img" aria-label="MOSS-TD: a meeting is nearly all decoding, and the draft cuts decoding 2.7 times alone and 3.8 times among 16">
+  <rect width="800" height="390" fill="#F8FAFC"/>
+  <text x="24.0" y="30.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0F172A" text-anchor="start">One MOSS-TD meeting, from send to last word</text>
+  <text x="24.0" y="50.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">The same meeting (a 30k-token prompt) on both servers; 0 s is when the client sends it; one H200</text>
+  <rect x="24.0" y="69.0" width="14.0" height="5.0" rx="1" fill="#0E9F86"/>
+  <text x="44.0" y="76.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">audio encoder</text>
+  <rect x="141.2" y="66.0" width="14.0" height="12.0" rx="2" fill="#D9731A"/>
+  <text x="161.2" y="76.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">prefill</text>
+  <rect x="220.0" y="66.0" width="14.0" height="12.0" rx="2" fill="#2B52D6"/>
+  <text x="240.0" y="76.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">decoding</text>
+  <path d="M 24.0 90.0 l 8 0 l -4 7 z" fill="#0F172A"/>
+  <text x="38.0" y="97.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">first text</text>
+  <line x1="112.0" y1="88.0" x2="112.0" y2="100.0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="118.0" y="97.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">done</text>
+  <text x="24.0" y="124.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">One meeting at a time</text>
+  <line x1="130.0" y1="134.0" x2="130.0" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="130.0" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">0 s</text>
+  <line x1="197.1" y1="134.0" x2="197.1" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="197.1" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">5 s</text>
+  <line x1="264.3" y1="134.0" x2="264.3" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="264.3" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">10 s</text>
+  <line x1="331.4" y1="134.0" x2="331.4" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="331.4" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">15 s</text>
+  <line x1="398.6" y1="134.0" x2="398.6" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="398.6" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">20 s</text>
+  <line x1="465.7" y1="134.0" x2="465.7" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="465.7" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">25 s</text>
+  <line x1="532.9" y1="134.0" x2="532.9" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="532.9" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">30 s</text>
+  <line x1="600.0" y1="134.0" x2="600.0" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="600.0" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">35 s</text>
+  <text x="118.0" y="155.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">Without draft</text>
+  <line x1="130.0" y1="151.0" x2="537.5" y2="151.0" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.5"/>
+  <rect x="153.6" y="163.0" width="3.4" height="5.0" rx="1" fill="#0E9F86"/>
+  <rect x="157.8" y="142.0" width="3.8" height="18.0" rx="2" fill="#D9731A"/>
+  <rect x="162.2" y="142.0" width="374.8" height="18.0" rx="2" fill="#2B52D6"/>
+  <path d="M 158.1 134.0 l 8 0 l -4 7 z" fill="#0F172A"/>
+  <line x1="537.5" y1="139.0" x2="537.5" y2="163.0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="614.0" y="151.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">done at 30.3 s</text>
+  <text x="614.0" y="165.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">12,756 tokens in 12,756 steps</text>
+  <text x="118.0" y="193.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">With draft</text>
+  <line x1="130.0" y1="189.0" x2="301.4" y2="189.0" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.5"/>
+  <rect x="153.8" y="201.0" width="3.4" height="5.0" rx="1" fill="#0E9F86"/>
+  <rect x="157.9" y="180.0" width="4.6" height="18.0" rx="2" fill="#D9731A"/>
+  <rect x="163.1" y="180.0" width="137.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <path d="M 159.0 172.0 l 8 0 l -4 7 z" fill="#0F172A"/>
+  <line x1="301.4" y1="177.0" x2="301.4" y2="201.0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="614.0" y="189.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">done at 12.8 s</text>
+  <text x="614.0" y="203.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">12,778 tokens in 2,384 rounds</text>
+  <text x="24.0" y="264.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">16 meetings at once</text>
+  <line x1="130.0" y1="274.0" x2="130.0" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="130.0" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">0 s</text>
+  <line x1="224.0" y1="274.0" x2="224.0" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="224.0" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">50 s</text>
+  <line x1="318.0" y1="274.0" x2="318.0" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="318.0" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">100 s</text>
+  <line x1="412.0" y1="274.0" x2="412.0" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="412.0" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">150 s</text>
+  <line x1="506.0" y1="274.0" x2="506.0" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="506.0" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">200 s</text>
+  <line x1="600.0" y1="274.0" x2="600.0" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="600.0" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">250 s</text>
+  <text x="118.0" y="295.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">Without draft</text>
+  <line x1="130.0" y1="291.0" x2="558.8" y2="291.0" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.5"/>
+  <rect x="137.0" y="303.0" width="2.0" height="5.0" rx="1" fill="#0E9F86"/>
+  <rect x="141.1" y="282.0" width="1.1" height="18.0" rx="2" fill="#D9731A"/>
+  <rect x="142.8" y="282.0" width="415.4" height="18.0" rx="2" fill="#2B52D6"/>
+  <path d="M 138.8 274.0 l 8 0 l -4 7 z" fill="#0F172A"/>
+  <line x1="558.8" y1="279.0" x2="558.8" y2="303.0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="614.0" y="291.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">done at 228.1 s</text>
+  <text x="614.0" y="305.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">13,393 tokens in 13,393 steps</text>
+  <text x="118.0" y="333.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">With draft</text>
+  <line x1="130.0" y1="329.0" x2="255.4" y2="329.0" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.5"/>
+  <rect x="137.0" y="341.0" width="2.0" height="5.0" rx="1" fill="#0E9F86"/>
+  <rect x="144.1" y="320.0" width="0.8" height="18.0" rx="2" fill="#D9731A"/>
+  <rect x="144.7" y="320.0" width="110.2" height="18.0" rx="2" fill="#2B52D6"/>
+  <path d="M 140.7 312.0 l 8 0 l -4 7 z" fill="#0F172A"/>
+  <line x1="255.4" y1="317.0" x2="255.4" y2="341.0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="614.0" y="329.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">done at 66.7 s</text>
+  <text x="614.0" y="343.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">13,393 tokens in 2,658 rounds</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" role="img" aria-label="Speculative decoding: a draft guesses four tokens, the target checks them in one pass, keeps the first two and adds its own third">
+  <rect width="800" height="404" fill="#F8FAFC"/>
+  <text x="24.0" y="30.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0F172A" text-anchor="start">One speculative round on a transcript</text>
+  <text x="24.0" y="50.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">The audio says “The meeting starts at nine on Tuesday”.</text>
+  <text x="24.0" y="90.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">1  The draft guesses 4 tokens</text>
+  <rect x="24.0" y="104.0" width="210.0" height="44.0" rx="6" fill="#E2E8F0"/>
+  <text x="38.0" y="131.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#475569" text-anchor="start">… The meeting starts at</text>
+  <rect x="242.0" y="104.0" width="112.0" height="44.0" rx="6" fill="#FFF7ED" stroke="#D9731A" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="298.0" y="132.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#0F172A" text-anchor="middle">nine</text>
+  <rect x="362.0" y="104.0" width="112.0" height="44.0" rx="6" fill="#FFF7ED" stroke="#D9731A" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="418.0" y="132.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#0F172A" text-anchor="middle">on</text>
+  <rect x="482.0" y="104.0" width="112.0" height="44.0" rx="6" fill="#FFF7ED" stroke="#D9731A" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="538.0" y="132.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#0F172A" text-anchor="middle">Monday</text>
+  <rect x="602.0" y="104.0" width="112.0" height="44.0" rx="6" fill="#FFF7ED" stroke="#D9731A" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="658.0" y="132.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#0F172A" text-anchor="middle">morning</text>
+  <text x="24.0" y="190.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">2  The target checks all 4 in one pass</text>
+  <rect x="24.0" y="204.0" width="210.0" height="44.0" rx="6" fill="#E2E8F0"/>
+  <text x="38.0" y="231.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#475569" text-anchor="start">… The meeting starts at</text>
+  <rect x="242.0" y="204.0" width="112.0" height="44.0" rx="6" fill="#E3EAFB" stroke="#2B52D6" stroke-width="1"/>
+  <text x="298.0" y="232.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#0F172A" text-anchor="middle">nine</text>
+  <text x="342.0" y="219.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#2B52D6" text-anchor="middle">✓</text>
+  <rect x="362.0" y="204.0" width="112.0" height="44.0" rx="6" fill="#E3EAFB" stroke="#2B52D6" stroke-width="1"/>
+  <text x="418.0" y="232.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#0F172A" text-anchor="middle">on</text>
+  <text x="462.0" y="219.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#2B52D6" text-anchor="middle">✓</text>
+  <rect x="482.0" y="204.0" width="112.0" height="44.0" rx="6" fill="#FEF2F2" stroke="#C2410C" stroke-width="1"/>
+  <text x="538.0" y="232.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#C2410C" text-anchor="middle">Monday</text>
+  <text x="582.0" y="219.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#C2410C" text-anchor="middle">✗</text>
+  <rect x="602.0" y="204.0" width="112.0" height="44.0" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="658.0" y="232.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#94A3B8" text-anchor="middle">morning</text>
+  <text x="702.0" y="219.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#94A3B8" text-anchor="middle">–</text>
+  <text x="24.0" y="290.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start">3  Keep the agreed prefix, plus the target&#x27;s own token</text>
+  <rect x="24.0" y="304.0" width="210.0" height="44.0" rx="6" fill="#E2E8F0"/>
+  <text x="38.0" y="331.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" fill="#475569" text-anchor="start">… The meeting starts at</text>
+  <rect x="242.0" y="304.0" width="112.0" height="44.0" rx="6" fill="#E3EAFB" stroke="#2B52D6" stroke-width="1"/>
+  <text x="298.0" y="332.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#0F172A" text-anchor="middle">nine</text>
+  <rect x="362.0" y="304.0" width="112.0" height="44.0" rx="6" fill="#E3EAFB" stroke="#2B52D6" stroke-width="1"/>
+  <text x="418.0" y="332.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" fill="#0F172A" text-anchor="middle">on</text>
+  <rect x="482.0" y="304.0" width="112.0" height="44.0" rx="6" fill="#2B52D6"/>
+  <text x="538.0" y="332.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Tuesday</text>
+  <rect x="24.0" y="376.0" width="14.0" height="14.0" rx="3" fill="#FFF7ED" stroke="#D9731A" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="44.0" y="387.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">draft guess</text>
+  <rect x="130.6" y="376.0" width="14.0" height="14.0" rx="3" fill="#E3EAFB" stroke="#2B52D6" stroke-width="1"/>
+  <text x="150.6" y="387.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">accepted</text>
+  <rect x="217.4" y="376.0" width="14.0" height="14.0" rx="3" fill="#FEF2F2" stroke="#C2410C" stroke-width="1"/>
+  <text x="237.4" y="387.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">rejected</text>
+  <rect x="304.2" y="376.0" width="14.0" height="14.0" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="324.2" y="387.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">discarded</text>
+  <rect x="397.6" y="376.0" width="14.0" height="14.0" rx="3" fill="#2B52D6"/>
+  <text x="417.6" y="387.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">target&#x27;s own token</text>
+  <text x="776.0" y="387.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="end">3 tokens for one pass of the target</text>
+</svg>
