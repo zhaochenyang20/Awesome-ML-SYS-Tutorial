@@ -16,6 +16,10 @@
 
 Every model in this table serves its draft by default in SGLang Omni, with the same output, the same API and no regression from 1 to 16 concurrent requests on the GPU it was gated on. Speedups are requests per second with the draft divided by without it, on one H200 unless noted. Two of the nine drafts are MTP layers that ship in the model's checkpoint, and two are community DSpark drafts (MiniCPM-o by Qun1023, Ming-3.0-asr-tiny by wirybeaver); we trained the other five, and this post describes how. Two more drafts we trained, for Whisper large-v3 and Qwen3-Omni's thinker, are faster on their main workloads but stay opt-in; [From Drafts to Defaults](#from-drafts-to-defaults) says why.
 
+Speech and omni models (models that listen, speak, or both) generate their output one token at a time, where a token is a small piece of text or audio, and that is slow. **Speculative decoding** makes it faster without changing the output: a small, cheap model guesses several tokens ahead, and the big model checks all the guesses at once. This post asks when that trick works for speech models, and finds that the answer depends mostly on how the model is built.
+
+**Reading guide.** New to this? Read [What Speculative Decoding Is](#what-speculative-decoding-is), then [Five Questions to Ask of a New Model](#five-questions-to-ask-of-a-new-model). Come back to the training sections, [Under Load](#under-load-where-the-gain-goes) and the appendix once those make sense. Stuck on a word? See the [glossary](#a7-glossary).
+
 ## Introduction
 
 Speculative decoding lets a small draft model guess the next few tokens and the full model check all of them in one forward pass, so one pass of the full model yields several tokens instead of one, with exactly the same output. We trained drafts for 15 speech and omni models served by SGLang Omni. The main lesson: the model's architecture decides whether drafting is effective, before any draft is trained.
@@ -66,6 +70,8 @@ Three things decide how much sooner a request finishes:
 - **Round cost:** what a draft round costs, counted in plain decode steps. The verify pass is cheap only while a step is bound by reading memory, and the draft pass and bookkeeping add their own cost to every round.
 - **Decoding share:** how much of the request is decoding. A draft speeds up only decoding; an audio encoder, a prefill or a wait in a queue takes as long as before.
 
+The first two combine into one rule of thumb: **decoding speedup ≈ accept length ÷ round cost**, with the cost counted in plain decode steps. In the example above, 4.5 tokens per round at a cost of about 2 steps gives about 2.2x. The third factor then dilutes it: if decoding is only 70% of a request, a 2.2x faster decode makes the whole request about 1.6x faster, since the other 30% takes as long as before (this matches the 1.67x measured for Qwen3-ASR at one request; [A.6](#a6-from-bytes-read-to-speedup) walks through the arithmetic).
+
 The five questions later in this post are these three factors, asked of a model's architecture.
 
 ### Kinds of Drafts
@@ -81,10 +87,16 @@ Most drafts in this post are DFlash drafts with 5 layers, a 48k-token output voc
 
 SGLang Omni serves models whose decode loops look different from a chat LLM's:
 
-- **LLM-based ASR** (Qwen3-ASR, Fun-ASR-Nano, ARK-ASR, MOSS-Transcribe-Diarize): an audio encoder turns audio into embeddings that sit in the decoder's input sequence, and an LLM decoder writes the transcript one text token at a time.
-- **Encoder-decoder ASR** (Whisper): the decoder reads the audio through cross-attention instead.
-- **TTS:** a language model emits audio codes. Most models emit a frame of 10–33 codes per step, one per codebook. CosyVoice3 emits one speech token per step and leaves the acoustic detail to a flow-matching model and a vocoder after the loop.
+- **LLM-based ASR** (Qwen3-ASR, Fun-ASR-Nano, ARK-ASR, MOSS-Transcribe-Diarize): an audio encoder (a model that turns audio into vectors) produces embeddings that sit in the decoder's input sequence, and an LLM decoder writes the transcript one text token at a time.
+- **Encoder-decoder ASR** (Whisper): the decoder does not hold the audio in its own input sequence. At each step it looks the audio up in the encoder's output through cross-attention instead.
+- **TTS:** a language model emits audio codes. Most models emit a frame of 10–33 codes per step, one per codebook. CosyVoice3 emits one speech token per step and leaves the acoustic detail to a flow-matching model and a vocoder (models that turn the tokens into the final audio waveform) after the loop.
 - **Omni models** (Qwen3-Omni, MiniCPM-o, Ming-3.0-audio-flash): a thinker LLM reads text, images and audio and writes text; a talker turns that into speech.
+
+| Model type | What one decode step emits | What feeds back into the next step |
+|---|---|---|
+| LLM-based ASR, omni thinker | One text token | That token |
+| Multi-codebook TTS | A frame of 10–33 codes | The sum of all the codes' embeddings |
+| CosyVoice3 | One speech token | That token |
 
 ## Setup
 
@@ -95,8 +107,8 @@ The goal was a lossless speedup for each model SGLang Omni serves, from a draft 
 - **Drafts:** DFlash for most models, a fine-tuned distil-large-v3 for Whisper, and DSpark for CosyVoice3.
 - **How we measured:**
   - Offline accept length: an exact simulation of greedy rounds on held-out audio, per language and per audio length.
-  - Served speedup: fresh servers, prefix cache off, alternating draft and no-draft runs, and audio no run had seen before.
-  - Accuracy: WER and CER on SeedTTS, each model's own CI sets, and diarization error for MOSS-TD.
+  - Served speedup: fresh servers, prefix cache off (so no request benefits from another's cached work), alternating draft and no-draft runs, and audio no run had seen before.
+  - Accuracy: WER and CER (word and character error rate) on SeedTTS, each model's own CI (automated test) sets, and diarization error (mistakes in who-spoke-when labels) for MOSS-TD.
   - Same output: draft against no draft at one request at a time, next to no draft against itself, since greedy output already varies with batch size.
 
 ## Five Questions to Ask of a New Model
@@ -178,7 +190,7 @@ The more the output is pinned down by the input, the longer the accepted run.
 - **Transcription** is nearly determined by the audio: 3.8–7.1 accepted tokens (ASR models 3.8–5.4 on short clips, Qwen3-Omni transcription 6.1, Ming-3 7.1). Ming-3's draft proposes 15 tokens per round where the others propose 7; at block 8 it accepts 5.3, in line with the rest.
 - **Chat** has more valid continuations: 2.3–2.9 on the omni thinkers (2.7–2.9 on MT-Bench).
 - **Sampled TTS codes are hard to predict by design:**
-  - **Broad distributions:** Zonos3 samples at temperature 0.8 with top-k 50. Its target entropy is 2.58 nats on the semantic codebook and 3.0–3.5 nats on the nine acoustic codebooks. 3.5 nats is about as uncertain as a uniform pick among 33 codes (Appendix A.4). All four other models sit at 2–3.3 nats per code, and MOSS-TTS-Local samples at temperature 1.7.
+  - **Broad distributions:** Zonos3 samples at temperature 0.8 with top-k 50. Its target entropy (how spread out the model's choice is; higher means harder to guess, here measured in nats) is 2.58 nats on the semantic codebook and 3.0–3.5 nats on the nine acoustic codebooks. 3.5 nats is about as uncertain as a uniform pick among 33 codes (Appendix A.4). All four other models sit at 2–3.3 nats per code, and MOSS-TTS-Local samples at temperature 1.7.
   - **Even trained drafts stay far off:** on Zonos3 the best draft's KL divergence from the target is still 1.1–1.9 nats per codebook (Appendix A.4 turns this into acceptance).
   - **A lower temperature does not help:** lowering Zonos3's temperature made exact acceptance worse (1.078 frames per round at 0.8, 1.045 under greedy). It also broke generation: runaway outputs rose from 7% at 0.8 to 52% at 0.6 and 94% under greedy. The model needs its sampling noise.
   - **Sampling alone is not the problem:** CosyVoice3 samples too, but one token from its top 20, and still accepts about 3 per round.
@@ -497,8 +509,24 @@ The round-cost and memory-read charts in [What a Round Costs](#what-a-round-cost
 | 6. Round in plain steps = row 5 ÷ row 3 | 3.07 ÷ 1.52 = **2.02** → 5.51 ÷ 1.76 = **3.13** | 4.04 ÷ 2.06 = **1.96** → 20.74 ÷ 16.31 = **1.27** |
 | 7. Tokens per round | **4.47 → 4.48** | **5.14 → 5.23** |
 | 8. Decoding speedup = row 7 ÷ row 6 | 4.47 ÷ 2.02 = **2.2x** → 4.48 ÷ 3.13 = **1.4x** | 5.14 ÷ 1.96 = **2.6x** → 5.23 ÷ 1.27 = **4.1x** |
-| 9. End to end: time left = share not decoding + decoding share ÷ row 8 (shares without the draft, Question 4) | 30% + 70% ÷ 2.2 = 62% → **1.6x** (measured 1.67x); 62% + 38% ÷ 1.4 = 89% → **1.1x** (measured 1.14x) | 7% + 93% ÷ 2.6 = 43% → **2.3x** (measured 2.39x); 2% + 98% ÷ 4.1 = 26% → **3.8x** (measured 3.52x, partly because the batch thins out as meetings finish and later rounds gain less) |
+| 9. End to end: time left = share not decoding + decoding share ÷ row 8 (shares without the draft, Question 4) | c=1: 30% + 70% ÷ 2.2 = 62% → **1.6x** (measured 1.67x); c=16: 62% (the non-decoding share) + 38% ÷ 1.4 = 89% → **1.1x** (measured 1.14x) | c=1: 7% + 93% ÷ 2.6 = 43% → **2.3x** (measured 2.39x); c=16: 2% + 98% ÷ 4.1 = 26% → **3.8x** (measured 3.52x, partly because the batch thins out as meetings finish and later rounds gain less) |
 | Hence | More clips add work the draft cannot save, so the gain falls | More meetings add reading the draft does save, so the gain rises |
+
+### A.7 Glossary
+
+- **Token:** the small unit a model reads and writes, such as a word piece of text or one audio code.
+- **ASR / TTS:** automatic speech recognition (audio in, text out) and text to speech (text in, audio out).
+- **Target:** the full model whose output we want faster. **Draft:** the small, cheap model that guesses the target's next tokens.
+- **Round:** one draft-and-check cycle. **Block:** the tokens a round checks, the last kept token plus the guesses (7 guesses in a block of 8).
+- **Accept length:** the average number of tokens a round keeps, counting the target's own token. Higher is better.
+- **Plain (decode) step:** one ordinary decode step without a draft, producing one token.
+- **Prefill:** the first pass, which processes the whole prompt (or audio) before the first token is written.
+- **KV cache:** the stored attention keys and values for every earlier token, so each new step does not recompute them.
+- **Request, batch:** a request is one clip to transcribe or one text to speak; a batch is the requests the server works on together.
+- **Greedy decoding:** always taking the model's single most likely next token. **Sampling:** picking among likely tokens at random, shaped by settings such as temperature and top-k.
+- **Audio code, codebook, frame:** a codec compresses audio into discrete audio codes. Many codecs describe each short slice of audio with several codes at once, one from each of several codebooks (tables of possible code values). That bundle is a frame, and it is what many TTS models emit per step.
+- **Lossless:** the output is identical to decoding without a draft (under greedy decoding) or follows the same distribution (under sampling).
+- **Break even:** the point where a draft saves exactly as much time as it costs. Above it drafting helps; below it drafting slows things down.
 
 ## Usage
 
