@@ -119,7 +119,7 @@ The post uses three kinds of wait. All start at stop and differ in where they en
 - **Wait for the final transcript**: until the recognition model delivers the final transcript. The recognition experiments use this.
 - **Wait for the revised text**: until the last revision token arrives, including whatever recognition time remains. The revision replays use this.
 
-For the product comparison, three judge models score independently and we report the mean; day-to-day iteration uses Claude Sonnet 5.5 or Haiku 5.5. Revising the same input twice gives scores that vary, so we treat differences under about 3 points as noise. A $\pm$ or a range in parentheses after a score difference is the 95% interval of the paired difference. Recognition error is word error rate (WER) for English and character error rate (CER) for Mandarin.
+For the product comparison, three judge models score independently and we report the mean; day-to-day iteration uses Claude Sonnet 5.5 or Haiku 5.5. Revising the same input twice gives scores that vary, so we treat differences under about 3 points as noise. A $`\pm`$ or a range in parentheses after a score difference is the 95% interval of the paired difference. Recognition error is word error rate (WER) for English and character error rate (CER) for Mandarin.
 
 ## 4. Part one: speech recognition on Apple Silicon
 
@@ -544,9 +544,11 @@ In the figure below each recording is a point, and the horizontal axis is the le
 
 Once a recording passes a certain length, Voxt finalizes the earlier parts into pieces one after another while the user is speaking. By the time stop is pressed those pieces are done, and the final pass only has to process what is left after the last one. So for a long recording, what determines the wait is how long that remainder is, not how long the recording is in total.
 
-We fitted the wait on that basis. Let $T$ be the total length of the recording and $r$ the length of audio after the last piece that still has to be recognized at stop, both in seconds. Without pieces, the final pass covers all $T$ seconds; once pieces start, it handles only the $r$ seconds after the last one. Plain decoding does recognition only and starts cutting pieces past 60 seconds, so $r$ is usually at most about 45 seconds; the accelerated build simulates revision being on and cuts pieces from about 20 seconds, so $r$ is at most 25 seconds. Fitting the median wait for plain decoding ($w_{\text{plain}}$) and the accelerated build ($w_{\text{fast}}$) separately gives the estimates below, in milliseconds.
+We fitted the wait on that basis. Let $`T`$ be the total length of the recording and $`r`$ the length of audio after the last piece that still has to be recognized at stop, both in seconds. Without pieces, the final pass covers all $`T`$ seconds; once pieces start, it handles only the $`r`$ seconds after the last one. Plain decoding does recognition only and starts cutting pieces past 60 seconds, so $`r`$ is usually at most about 45 seconds; the accelerated build simulates revision being on and cuts pieces from about 20 seconds, so $`r`$ is at most 25 seconds. Fitting the median wait for plain decoding ($`w_{\text{plain}}`$) and the accelerated build ($`w_{\text{fast}}`$) separately gives the estimates below, in milliseconds.
 
-$$w_{\text{plain}} \approx \begin{cases} 37 + 104.9\,T & \text{no pieces} \\ 258 + 97.3\,r & \text{with pieces} \end{cases} \qquad w_{\text{fast}} \approx \begin{cases} 192 + 2.7\,T & \text{no pieces} \\ 188 + 4.0\,r & \text{with pieces} \end{cases}$$
+```math
+w_{\text{plain}} \approx \begin{cases} 37 + 104.9\,T & \text{no pieces} \\ 258 + 97.3\,r & \text{with pieces} \end{cases} \qquad w_{\text{fast}} \approx \begin{cases} 192 + 2.7\,T & \text{no pieces} \\ 188 + 4.0\,r & \text{with pieces} \end{cases}
+```
 
 With plain decoding, each extra second of audio to recognize adds about 100 ms, and the constant in front is fixed overhead. With the accelerated build, each extra second of an unsegmented recording adds only 2.7 ms; once there are pieces, each extra second of remaining audio adds 4.0 ms.
 
@@ -777,17 +779,17 @@ But that can shorten only part of the wait. The wait is roughly the time to firs
 
 To check this reasoning, we joined AASR-Bench spoken transcripts of the same language into three groups of about 30 seconds, 5 minutes and 40 minutes, 30 in each group, and replayed each at the pace of the original recordings. The revision model was DeepSeek V4.1 Flash. Timing runs from the moment the final transcript is ready to the last revision token, and excludes recognition and network time. Scoring was done by a hosted DeepSeek V4.1 Flash under the official rules.
 
-The replay compared the following strategies. Let $Q_1, \dots, Q_n$ be the transcript pieces in the order spoken and $A_k$ the revision of piece $k$. Every request carries the instructions. **Naive** is the most direct: after speech ends, send the whole transcript and wait for the model to finish writing. **Prefill 0** and **Prefill 1** are the idea above: during speech, send the transcript so far each time, asking for zero and one output token respectively, both to keep the growing input in the prefix cache, then send the full request after stop. **Naive chunking** revises each chunk separately during speech and handles only the last chunk after stop. **Turn-based revision** also revises during speech, but each request also carries the original text and revision of the earlier pieces, so the model can see the context.
+The replay compared the following strategies. Let $`Q_1, \dots, Q_n`$ be the transcript pieces in the order spoken and $`A_k`$ the revision of piece $`k`$. Every request carries the instructions. **Naive** is the most direct: after speech ends, send the whole transcript and wait for the model to finish writing. **Prefill 0** and **Prefill 1** are the idea above: during speech, send the transcript so far each time, asking for zero and one output token respectively, both to keep the growing input in the prefix cache, then send the full request after stop. **Naive chunking** revises each chunk separately during speech and handles only the last chunk after stop. **Turn-based revision** also revises during speech, but each request also carries the original text and revision of the earlier pieces, so the model can see the context.
 
 The table lists what each strategy does during speech and after stop, and the cost for one five-minute dictation.
 
-| Strategy | During speech, for each $k<n$ | After stop | Requests | Input tokens | Tokens still to write after stop |
+| Strategy | During speech, for each $`k<n`$ | After stop | Requests | Input tokens | Tokens still to write after stop |
 |---|---|---|---:|---:|---:|
-| Naive | – | $Q_1\dots Q_n \to A$ | 1 | 1,952 | 938 |
-| Prefill 0 | $Q_1\dots Q_k \to$ no output | $Q_1\dots Q_n \to A$ | 52 | 73,910 | 943 |
-| Prefill 1 | $Q_1\dots Q_k \to$ one token | $Q_1\dots Q_n \to A$ | 52 | 73,910 | 943 |
-| Naive chunking | $Q_k \to A_k$ | $Q_n \to A_n$ | 52 | 45,521 | 16 |
-| Turn-based revision | $Q_1A_1\dots Q_k \to A_k$ | $Q_1A_1\dots Q_n \to A_n$ | 11 | 22,839 | 30 |
+| Naive | – | $`Q_1\dots Q_n \to A`$ | 1 | 1,952 | 938 |
+| Prefill 0 | $`Q_1\dots Q_k \to`$ no output | $`Q_1\dots Q_n \to A`$ | 52 | 73,910 | 943 |
+| Prefill 1 | $`Q_1\dots Q_k \to`$ one token | $`Q_1\dots Q_n \to A`$ | 52 | 73,910 | 943 |
+| Naive chunking | $`Q_k \to A_k`$ | $`Q_n \to A_n`$ | 52 | 45,521 | 16 |
+| Turn-based revision | $`Q_1A_1\dots Q_k \to A_k`$ | $`Q_1A_1\dots Q_n \to A_n`$ | 11 | 22,839 | 30 |
 
 *Median cost per five-minute dictation. Chunks are 6 seconds for prefill and naive chunking, and 30 seconds for turn-based revision.*
 
@@ -809,7 +811,7 @@ The waits for Prefill 0 and Prefill 1 are almost the same as naive: 6.88 and 6.6
 
 Prefill is not entirely useless; it just takes a very long prompt to matter. Without a cache, DeepSeek V4.1 Flash's first token takes 88 ms at 1.8k prompt tokens and 848 ms at 32k, and 86–121 ms after prefill. So at 32k tokens prefill saves at most 730 ms, while the pieces Voxt actually sends are about 1.1k tokens and save only 0–12 ms. The difference becomes measurable only beyond about 4k tokens, by which point decode already takes tens of seconds.
 
-The cache also has its own granularity. A prompt cache is reused in pages and cannot reuse just the few extra tokens. Across the 56 prompt lengths we tested on DeepSeek V4.1 Flash (981–2,845 tokens), a request with $p$ tokens caches $256\lfloor (p-128)/256 \rfloor$ of them. In other words, a new request that adds fewer than 256 tokens usually does not cross the next cache page boundary.
+The cache also has its own granularity. A prompt cache is reused in pages and cannot reuse just the few extra tokens. Across the 56 prompt lengths we tested on DeepSeek V4.1 Flash (981–2,845 tokens), a request with $`p`$ tokens caches $`256\lfloor (p-128)/256 \rfloor`$ of them. In other words, a new request that adds fewer than 256 tokens usually does not cross the next cache page boundary.
 
 As for scores, the results on the same dictations are:
 
