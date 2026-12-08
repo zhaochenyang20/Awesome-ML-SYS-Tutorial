@@ -872,12 +872,12 @@ The conclusions do not change: Fable scores 1–4 points higher overall, but eve
 Section 4 moved recognition into the time of speech, and section 5 moved revision there too. The figure puts the two on one timeline, next to the serial flow from section 2.
 
 <p align="center">
-  <img src="images/voxt-timeline.svg" alt="Timeline. Top: the original serial flow, which recognizes and revises the whole recording after stop. Bottom: Voxt today, working while you speak. Streaming ASR finalizes pieces at pauses and checks the preview at stop. Speculative LLM requests resend all the text so far, and the last result is reused if the transcript matches. Turn-based LLM requests send each finished piece as a new turn of the same conversation." width="90%">
+  <img src="images/voxt-timeline.svg" alt="Timeline with three lanes. Before: only recording during speech; after stop, recognition and then revision, and the user waits through both. After, short audio: a live preview during speech, a revision request at every pause, earlier requests dropped and the last one, sent before stop, used; only a check is left after stop. After, long audio: recognition finalizes pieces during speech, each finished piece is revised at once as a turn of one conversation (turn-based revision), the last turn is sent at a pause before stop (speculative revision), and only a check is left after stop. The wait is short in both." width="90%">
 </p>
 
-*Top: the original serial flow. Bottom: Voxt today. Recognition and revision both start during the recording, and after stop Voxt only has to check the results and process the remaining speech.*
+*Top: the original serial flow. Below it: Voxt today, with one lane for short audio and one for long audio. Recognition and revision both start during the recording, and after stop Voxt only has to check the results and process the remaining speech.*
 
-The top lane is the flow from section 2: to the right of the stop line are two long blocks, recognition followed by revision, and neither can be skipped. In the bottom lane most of the work of both has moved to the left of the stop line, leaving only the check and one last short stretch after stop. Each part works as follows.
+The top lane is the flow from section 2: to the right of the stop line are two long blocks, recognition followed by revision, and neither can be skipped. In the two lanes below most of the work of both has moved to the left of the stop line, leaving only the check and one last short stretch after stop. Each part works as follows.
 
 - **The recognition model updates the live preview about once a second.** For recordings over 60 seconds, the runtime uses Silero to find pauses in the audio and finalizes pieces there. During speech the runtime also processes the dictionary ahead of time and keeps the preview's encodings and KV cache. After stop, the final pass verifies the candidate tokens from the preview and from speculative decoding against the latest input, then decodes the remaining text.
 - **A remote model can do speculative revision ahead of time.** After a half-second pause, Voxt sends the transcript so far. At stop the app compares the final transcript with the text it sent. If only punctuation, fillers or the way numbers are written changed, it reuses the reply. If only one or two short phrases differ, it can patch the earlier result. For larger changes, Voxt sends a new request.
@@ -892,11 +892,11 @@ We played the same recordings in real time through a virtual microphone to each 
 
 The products tested were Voxt 2.1.4, VoiceInk and Wispr Flow, all installed on the same M5 Max, and Typeless, which replayed the same recordings. VoiceInk used Whisper large-v3-turbo, and we tested it with recognition alone and with a local Qwen3-4B for revision (which VoiceInk calls “enhancement”). That revision model is the same one Voxt used; Wispr Flow and Typeless use their own online services.
 
-On the Voxt side, recognition used 8-bit Qwen3-ASR-1.7B with “Faster transcription” (speculative decoding) on, paired with 13 revision models:
+On the Voxt side, recognition used 8-bit Qwen3-ASR-1.7B with “Faster transcription” (speculative decoding) on, paired with 10 revision models:
 
 - Local: Qwen3-4B and Qwen3-30B-A3B (Q4_K_M) through Ollama.
 - Self-hosted with SGLang on H200 GPUs: Gemma 4 31B on two GPUs with reasoning off; GLM-5.3-Flash on four GPUs at low reasoning effort, because its reasoning cannot be turned off.
-- Through APIs, with Voxt's default provider settings: GPT-4.1 mini, GPT-5.2, GPT-6.1 Sol, GPT-6 Astra, Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5, plus Kimi K3.1-Pro and DeepSeek V4.1 Flash (the last two with reasoning off).
+- Through APIs, with Voxt's default provider settings: GPT-6.1 Sol, Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5, plus Kimi K3.1-Pro and DeepSeek V4.1 Flash (the last two with reasoning off).
 
 The replay used the 150 held-out AASR-Bench utterances, grouped by language.
 
@@ -915,7 +915,6 @@ In the table, “Median” is the median latency from releasing the stop key to 
 | GLM-5.3-Flash | 0.44 | 1.17 | 82.94 | 82.97 | 82.89 |
 | Gemma 4 31B | 0.60 | 1.07 | **88.04** | 88.13 | 87.94 |
 | *Voxt, API revision model* | | | | | |
-| GPT-5.2 | 1.10 | 1.70 | 86.25 | 85.09 | 87.55 |
 | Claude Haiku 5.5 | 0.77 | 1.44 | 79.13 | 80.61 | 77.43 |
 | DeepSeek V4.1 Flash | 0.32 | 0.54 | 78.16 | 78.10 | 78.23 |
 | *Other products* | | | | | |
