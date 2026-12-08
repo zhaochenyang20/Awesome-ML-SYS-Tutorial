@@ -242,7 +242,7 @@ The kernel changes that did reach the main branch cut the median wait on the M4 
 | MLX patches | #4181 | Reuses Metal buffers still held by an executing command buffer; MLX's SIMD GEMV kernel for up to 16 rows, extended to 6-bit weights |
 | Window reuse across live refreshes | #4182 | Reuses encoder rows and KV entries of completed 8 s windows at each refresh |
 
-Beyond these, we wrote a set of experimental Metal kernels: quantized GEMM, fused convolution and decode attention. On the 392 CI clips plus 32 joined clips, the M5 Pro, M6 and M5 Max ran 1.16–1.43x faster with NAX off and 1.28–1.57x faster with it on. “The tuned build” below refers to this experimental configuration.
+Beyond these, we wrote a set of experimental Metal kernels: quantized GEMM, fused convolution and decode attention. On the 392 CI clips plus 32 joined clips, the M5 Pro ran 1.21x (0.6B) and 1.16x (1.7B) faster with NAX off, and 1.47x and 1.31x faster with it on. “The tuned build” below refers to this experimental configuration. Each experiment is reported on one machine: the earlier ones on the M4, the later ones on the M5 Pro.
 
 #### 4.4.1 Where recognition spends GPU time
 
@@ -275,21 +275,13 @@ Lower precision often comes with lower recognition quality, but on Qwen-ASR the 
 
 The encoder's matrix multiplications already reach 66–76% of peak FP16 throughput. But a profile showed that the last, partial window holds only 19% of the tokens (72) and yet takes 26–31% of the matrix multiplication time, because it is multiplied separately. So the tuned build runs the position-wise layers over all tokens together, with attention still grouped into equal-length windows, and stacks q, k and v into one projection at load. The computation is still delegated to MLX.
 
-We tested this on 12 clips chosen by length bucket (3–29 seconds). Encoder time fell 17% (0.6B) and 15% (1.7B) on the M5 Max and 10% on the M4 Pro; end to end the gain was 1–4%, and up to 7% for 10–20 s clips.
+We tested this on 12 clips chosen by length bucket (3–29 seconds). On the M5 Pro, encoder time fell 6.2% (0.6B) and 8.2% (1.7B), and requests ran 0.9% and 0.6% faster end to end.
 
 ##### Convolutions on NAX, and a fused conv1
 
-With NAX making matrix multiplication faster, what bottleneck is left? Once NAX sped up matrix multiplication in MLX 0.32.4, convolutions accounted for 54–66% of encoder time. A convolution is not itself a matrix multiplication, so to use NAX it has to be rewritten as one. We tested three routes: unfolding the input with `im2col` and calling MLX's `matmul`; the `convolution2d` that Metal Performance Primitives provides; and an implicit GEMM built on `matmul2d` that reads the input through two alternating buffers. We compared them on the M5 Pro, M6 and M5 Max.
+With NAX making matrix multiplication faster, what bottleneck is left? Once NAX sped up matrix multiplication in MLX 0.32.4, convolutions accounted for 59–66% of encoder time on the M5 Pro. A convolution is not itself a matrix multiplication, so to use NAX it has to be rewritten as one. We tested three routes: unfolding the input with `im2col` and calling MLX's `matmul`; the `convolution2d` that Metal Performance Primitives provides; and an implicit GEMM built on `matmul2d` that reads the input through two alternating buffers. The comparison was run on the M5 Pro.
 
-With im2col, conv2 ran 2.2–2.8x faster and conv3 2.0–2.9x faster, but each 30 s clip needed 207 MB of temporary space; a per-tap matmul was slower than im2col. Implicit GEMM beat `convolution2d` by 7–10% on conv2 and 3–12% on conv3, reached 84–88% of the NAX peak (against 77–79%), and was 3.6–3.9x faster than MLX's convolution. So the tuned build uses implicit GEMM. In the runtime, the resulting `conv_gelu_nax` kernel (conv2/3, with bias and GELU fused in) gave the following speedups (0.6B).
-
-| Machine | Encoder time (ms) | End to end |
-| --- | --- | ---: |
-| M5 Pro | 21.3 → 12.8 | 6.9% |
-| M6 | 31.5 → 20.5 | 5.8% |
-| M5 Max | 11.9 → 8.5 | 3.0% |
-
-For 1.7B the end-to-end gain was 1.9–2.9%.
+With im2col, conv2 ran 2.8x faster and conv3 2.9x faster, but each 30 s clip needed 207 MB of temporary space; a per-tap matmul was slower than im2col. Implicit GEMM beat `convolution2d` by 10% on conv2 and 5% on conv3, reached 88% of the NAX peak (against 79%), and was 3.9x faster than MLX's convolution. So the tuned build uses implicit GEMM. In the runtime, the resulting `conv_gelu_nax` kernel (conv2/3, with bias and GELU fused in) cut encoder time for 0.6B from 21.3 ms to 12.8 ms, a 6.9% gain end to end; for 1.7B it fell from 23.6 ms to 15.2 ms, a 2.9% gain.
 
 conv1 is a different case. It has a single input channel, so we wrote a separate convolution kernel for it that does not use NAX (`conv_gelu_single_channel`), in which one thread computes 4 pixels × 8 output channels. On the M5 Pro it processes a 29 s clip in 0.63 ms, against 2.23 ms for MLX's conv + add + GELU.
 
@@ -301,21 +293,13 @@ After the encoder comes prefill. As noted above, prefill is limited by compute, 
 
 Without NAX, MLX's QMM uses 32-row tiles, so prefill time rises in steps of ceil(M/32); on the 18 short clips, about 17% of the rows were padding. The tuned QMM covers the whole prompt with tiles at a 16-row granularity, picks tile width and split-K per product, and fuses QKV and gate/up.
 
-We tested on the M4 Pro, M5 Pro, M5 Max and M6 with NAX off. The first version cut one prefill replay from 75.3 ms to 68.9 ms (−8.57%) and contributed 1.59% end to end on top of the QMV work.
+On the M4, the first version cut one prefill replay from 75.3 ms to 68.9 ms (−8.57%) and contributed 1.59% end to end on top of the QMV work. How much the prefill stage shortens depends on the number of prompt rows: 26.4% at 42 rows, 17.9% at 100 rows, and 5.9–9.1% at 61, 85 and 146 rows.
 
-| Prompt rows | Prefill stage reduction |
-| --- | ---: |
-| 42 | 26.4% |
-| 61 | 9.1% |
-| 85 | 8.9% |
-| 100 | 17.9% |
-| 146 | 5.9% |
-
-On larger machines with NAX off the gain shrank: the prefill stage improved by only 0.1–4.0%, and the whole prefill ended up at 0.97x of MLX. The issue there is that once the prompt is long enough, MLX's own tiles already fill the GPU.
+On the M5 Pro, which has a larger GPU, the gain with NAX off was small: the prefill stage ran only 0.7% (0.6B) and 3.8% (1.7B) faster. The issue there is that once the prompt is long enough, MLX's own tiles already fill the GPU.
 
 ##### Register MMA with in-tile K reduction (after MLX PR #4712)
 
-Split-K has to merge the partial sums once more, which is an extra dispatch. Can that be done inside the threadgroup? The idea comes from MLX PR #4712. We ported its slice layout and register reuse to 4/6-bit affine-quantized weights in groups of 64 values. The kernel covers the whole prefill and merges the partial sums along K inside the threadgroup, which removes the separate split-K merge dispatch.
+Split-K merges the partial sums once more, which is an extra dispatch, so can that be done inside the threadgroup? The idea for this optimization comes from MLX PR #4712. We ported its slice layout and register reuse to 4/6-bit affine-quantized weights in groups of 64 values. The kernel covers the whole prefill and merges the partial sums along K inside the threadgroup, which removes the separate split-K merge dispatch.
 
 On the M4 we swept the kernel over 42–146 rows with both models, then ran a before-and-after comparison in the worker on 18 clips. The kernel was 5.8–12.1% faster. Prefill dispatches for 0.6B fell from 821 to 625, the replay from 27.3 ms to 22.9 ms, and 1.7B with 4-bit weights gained 4.17% end to end.
 
@@ -323,30 +307,9 @@ On the M4 we swept the kernel over 42–146 rows with both models, then ran a be
 
 Now the machines with NAX. The problem here was MLX's choice of kernel: it sent the transposed prompt products down a non-NAX split-K path instead of using the hardware accelerator. On the M5 Pro, the o product of the 0.6B model at 146 rows took 143 µs on the non-NAX kernel and only 65 µs on the NAX kernel.
 
-Building on MLX's NAX kernel we wrote `nax_qmm` and `nax_qmm_gated`, adding split-K, QKV segments and a gated epilogue: 64×64 tiles, 2×2 simdgroups, and K split until the grid reaches 192 threadgroups. Results on the M5 Pro, M6 and M5 Max are below.
+Building on MLX's NAX kernel we wrote `nax_qmm` and `nax_qmm_gated`, adding split-K, QKV segments and a gated epilogue. The tile is ported from the staged NAX tile in MLX's unreleased code (upstream #4682): double-buffered weights, one barrier per K step, activations prefetched from device memory into registers, and 4 simdgroups × 16 rows.
 
-| | MLX NAX → ours (ms) | End-to-end time |
-| --- | --- | ---: |
-| M5 Pro 0.6B | 22.1 → 16.5 | −4.4% |
-| M5 Pro 1.7B | 52.2 → 45.3 | −2.3% |
-| M6 0.6B | 27.3 → 20.2 | −3.8% |
-| M6 1.7B | 63.3 → 54.6 | −1.8% |
-| M5 Max 0.6B | 13.4 → 11.6 | −2.5% |
-| M5 Max 1.7B | 24.9 → 21.9 | −2.0% |
-
-##### Porting MLX's staged NAX tile
-
-MLX's unreleased code (upstream #4682) has a staged NAX tile: double-buffered weights, one barrier per K step, activations prefetched from device memory into registers, and 4 simdgroups × 16 rows. Double-buffered weights and register prefetch are the two things our tile lacked. We first compared it kernel by kernel and end to end, then ported the staged tile into `nax_qmm` while keeping the QKV and gate/up fusion.
-
-Before the port, the upstream kernel was 11–29% faster than ours on o, down and gate/up on every machine; our fused QKV was faster only on the M5 Max (21–26%). The table compares kernels after the port. Numbers are changes relative to upstream, and negative means faster than upstream.
-
-| Kernel, relative to the upstream branch | M5 Pro 0.6B / 1.7B | M6 0.6B / 1.7B | M5 Max 0.6B / 1.7B |
-| --- | ---: | ---: | ---: |
-| Ported tile, fused | −7% / −4% | −9% / −4% | −17% / −12% |
-| Ported tile, not fused | +1% / 0% | −3% / +2% | −2% / −1% |
-| Old 2×2 tile, fused | +13% / +22% | +13% / +19% | 0% / +12% |
-
-End to end, the ported tile is 2.0–2.9% faster than the old tile and 0.3–3.6% faster than the upstream branch. In the final NAX-on build, switching to the prompt tile made prefill 25–41% faster and requests 1.7–5.8% faster.
+On the M5 Pro, these kernels without fusion match the upstream branch; with QKV and gate/up fused they are 7% (0.6B) and 4% (1.7B) faster than upstream, while end to end the two are nearly level (0.3% faster). In the final NAX-on build, switching to these kernels cut prefill from 24.3 ms to 15.1 ms (0.6B) and from 56.5 ms to 38.8 ms (1.7B).
 
 #### 4.4.4 Decode
 
@@ -358,54 +321,27 @@ The main computation in decode is **QMV** (quantized GEMV). To see how much time
 
 We first tried reducing unpacking and addressing. Each lane reads 16 quantized values through aligned 32-bit words, and the input is pre-scaled by bit position so that a mask can replace a shift. We also chose the SIMD-group row count, the split along K and the threadgroup shape for each product, and merged QKV and gate/up.
 
-The first form was “packed6” plus a threadgroup-level split along K, which brought the limiters down to 52% and 48% and shortened decode replay by 3.94%. The table gives the final results for each product on 1.7B.
-
-| Product (M4, 1.7B 6-bit) | MLX | Tuned |
-| --- | ---: | ---: |
-| QKV | 146.9 µs | 122.7 µs (−16.4%) |
-| o | 107.1 µs | 88.6 µs (−17.3%) |
-| gate/up + SiLU | 209.2 µs | 194.0 µs (−7.2%) |
-| down | 112.6 µs | 105.4 µs (−6.5%) |
-| head | 2,708.7 µs | 2,443.2 µs (−9.8%) |
-
-QKV and o gained the most, the MLP and head less. The decode stage as a whole improved by 4.1–5.5%, and the read rate reached about 93 GB/s. Counting the prefill tile and encoder GEMM changes as well, the tuned build was 8.16% faster end to end on 1.7B than the build that only moved the encoder to FP16 (412.6 → 378.9 ms).
+The first form was “packed6” plus a threadgroup-level split along K, which brought the limiters down to 52% and 48% and shortened decode replay by 3.94%. In the final version, on the M4 with 1.7B 6-bit, the decode stage as a whole improved by 4.1–5.5%, and the read rate reached about 93 GB/s. Counting the prefill tile and encoder GEMM changes as well, the tuned build was 8.16% faster end to end on 1.7B than the build that only moved the encoder to FP16 (412.6 → 378.9 ms).
 
 At this point it is worth asking how much room is left. Stock MLX's QMV on 1.7B already used about 90% of the M4's measured read bandwidth, and the tuned build is close to that ceiling. Going faster means reading fewer weights per step, or producing several tokens per pass over the weights.
 
 ##### Fusing small kernels
 
-With the products optimized, what is left in decode? The tuned 0.6B decode still issues about 427 dispatches per step: 113 products, 113 RMSNorms, 84 RoPE and attention kernels, 56 cache writes and 56 residual adds. Each small kernel takes 5–9 µs in a chain on its own and about 1 µs in the real pipeline. Can they be merged to cut the number of dispatches?
+With the GEMMs optimized, what is left in decode? The tuned 0.6B decode still issues about 427 dispatches per step: 113 products, 113 RMSNorms, 84 RoPE and attention kernels, 56 cache writes and 56 residual adds. Each small kernel takes 5–9 µs in a chain on its own and about 1 µs in the real pipeline. Can they be merged to cut the number of dispatches?
 
-We tried these fusions: folding the residual add into the epilogue of o and down; one kernel for q/k RMSNorm, RoPE and the cache write; folding the layer norm into the product that follows; a decode attention kernel; and a two-stage argmax on the GPU. The table lists the effect of each.
+We tried these fusions: folding the residual add into the epilogue of o and down; folding the layer norm into the product that follows; a decode attention kernel that combines q/k RMSNorm, RoPE, the cache write and attention; and a two-stage argmax on the GPU.
 
-| Fusion | Result |
-| --- | --- |
-| Extension fusing QKV + q/k RMSNorm + RoPE (1.7B 6-bit) | From 397.1 to 385.0 ms (3.05%) against the build that only changes the encoder to FP16; all 392 transcripts identical |
-| Residual folded into o/down | Decode +0.4–1.8% on the M4; −0.4% to +4.2% on the M5/M6 |
-| q/k norm + RoPE + cache write in one kernel | With the residual fusion: 0.6B 5.217 → 5.041 ms per step, 1.7B 16.906 → 16.652 ms |
-| RMSNorm folded into each product | Decode +0.6–6.5% |
-| Decode attention kernel (writes the cache in place) | Decode +1.5% (M6 1.7B) to +21.2% (M5 Max 0.6B); up to 17.8% end to end |
-| Two-stage argmax | Decode +0.2–1.7% |
+MLX's own single-token attention on the M4 costs roughly a fixed 7.6 µs per layer plus 0.052 µs per k, so most of the cost is fixed, and the decode attention kernel gained the most: on the M5 Pro, decode ran 18.6% (0.6B) and 6.6% (1.7B) faster, and requests 15.0% and 5.7% faster with NAX on. The other fusions gained less.
 
-MLX's own single-token attention on the M4 costs roughly a fixed 7.6 µs per layer plus 0.052 µs per k, so most of the cost is fixed.
-
-Cutting dispatches helps the 0.6B model on the M5 Max the most, because there the GPU is often waiting for the previous piece of work. The 1.7B model on the M6 spends most of its time reading weights, and the three fusions together made decode only 2.7% faster.
+The 0.6B model gains far more than 1.7B: a small model reads fewer weights per step, so the GPU is often waiting for the previous piece of work and cutting dispatches has a clearer effect, whereas 1.7B spends most of its time reading weights.
 
 ##### The floor set by dependent dispatches
 
 After the fusions we estimated the floor for decode time. We first worked out from peak bandwidth the minimum time one pass over the weights takes per step and compared it with the measured time per step. Then we removed the barriers between dispatches and timed again; the time that disappeared is the cost of waiting on dependencies. Without barriers the results are wrong, so these numbers are for timing only.
 
-| | M5 Max | M4 Pro |
-| --- | ---: | ---: |
-| Measured time per step | 1.076 ms | 1.89 ms |
-| Minimum time from bandwidth (share of ideal throughput reached) | 0.612 ms (57%) | 1.391 ms (74%) |
-| All barriers removed, timing only | 0.68 ms (90%) | 1.46 ms (95%) |
+The cost of dependencies shows most on the M5 Max, which has the largest GPU. There, a 0.6B step measures 1.076 ms where bandwidth alone would allow 0.612 ms, so throughput is only 57% of ideal; with all barriers removed a step takes 0.68 ms, back to 90%. That gap is about 0.43 ms per step and comes from about 148 dependencies at about 3 µs each, of which about 1.1 µs is the minimum delay between neighboring dependencies and the rest goes to starting and finishing each kernel. The 1.7B model on the same machine reads more weights per step and reaches 84% of ideal throughput.
 
-On the M5 Max the measured throughput is only 57% of ideal, and it returns to 90% with the barriers removed. That gap is about 0.43 ms per step and comes from about 148 dependencies at about 3 µs each. One dependency costs 1.7–3.0 µs; the rest of the time goes to starting and finishing each kernel.
-
-The gap is smaller on the M4 Pro (74% to 95%). With barriers removed and timing only, most later measurements reached 94–100% of peak read bandwidth, and 0.6B on the M5 Pro reached 87%. The 1.7B model reached 84–95% of the ideal throughput implied by bandwidth. Also, over 12 clips the M5 Pro has about 13% more bandwidth than the M4 Pro, yet the two decode 0.6B in nearly the same time, 79.6 ms and 79.0 ms.
-
-So for 0.6B on the M5 Max, improving individual kernels still leaves decode below 80% of the limit implied by bandwidth. If every dependency cost its measured minimum, a full request in this configuration could in theory take 17% less time, and 2.5–7.6% less in the others. The approaches we tried realized only about 10–20% of that. Kernel fusion reduces the number of dispatches directly; guessing template tokens and speculative decoding make the runtime execute fewer decode steps.
+So for 0.6B on the M5 Max, improving individual kernels still leaves decode below 80% of the limit implied by bandwidth. If every dependency cost its measured minimum, a full 0.6B request could in theory take 17% less time, and a 1.7B request 7.6% less. The approaches we tried realized only about 10–20% of that. Kernel fusion reduces the number of dispatches directly; guessing template tokens and speculative decoding make the runtime execute fewer decode steps.
 
 CUDA's PDL lets neighboring dependent kernels overlap their launch, but Metal has no equivalent interface, so we had to leave it there.
 
