@@ -12,8 +12,7 @@ LLMs make it possible for the first time to compile noisy speech into clean writ
 - **LLM revision:** With self-hosted DeepSeek V4.1 Flash, in-speech speculative generation and multi-turn incremental revision cut median wait from 688 ms to **358 ms** on short dictations, and from 52.55 s to **0.38 s** on 40-minute dictations.
 - **End to end:** On an M5 Max, Voxt waits **0.13 s** for recognition alone, reaches 71.77 in **0.79 s** with locally deployed Qwen3-4B, 78.16 in **0.32 s** with the DeepSeek V4.1 Flash API, and **88.04** in **0.60 s** with self-hosted Gemma 4 31B, forming the entire quality–latency Pareto frontier.
 
-<!-- TODO: Replace YOUTUBE_VIDEO_ID with the Voxt demo YouTube video ID -->
-[![Voxt Demo Video (YouTube placeholder)](https://img.youtube.com/vi/YOUTUBE_VIDEO_ID/hqdefault.jpg)](https://youtu.be/YOUTUBE_VIDEO_ID)
+[![Voxt Demo Video](https://img.youtube.com/vi/ktJRE7AB2mU/hqdefault.jpg)](https://youtu.be/ktJRE7AB2mU)
 
 
 ## Problem Scope: Decoupled Pipeline and Linear Wait

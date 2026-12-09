@@ -1,7 +1,7 @@
 # Voxt：拓展语音听写的质量与延迟前沿
 
 <!-- TODO: 替换为 Voxt 演示视频的 YouTube 链接与视频 ID -->
-[![Voxt 演示视频（待填入 YouTube 链接）](https://img.youtube.com/vi/YOUTUBE_VIDEO_ID/hqdefault.jpg)](https://youtu.be/YOUTUBE_VIDEO_ID)
+[![Voxt 演示视频](https://img.youtube.com/vi/ktJRE7AB2mU/hqdefault.jpg)](https://youtu.be/ktJRE7AB2mU)
 
 随着大模型开始承接越来越复杂的任务，向机器交付完整 context 正在成为日常工作的新瓶颈。无论是给 coding agent 交代需求与约束、撰写 code review，还是记录临时成型的技术方案，我们都需要持续输出大段背景信息，远非过去输入几个关键词即可完成。开口说话每分钟可以顺畅输出两三百个字，思路也能连贯推进；但在键盘前，我们不得不先把想法整理成书面语再逐字录入，最日常的输入通道因此受限于手指的录入速度。
 
