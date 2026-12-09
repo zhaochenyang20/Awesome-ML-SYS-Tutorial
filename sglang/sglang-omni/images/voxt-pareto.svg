@@ -2377,64 +2377,6 @@ z
      <use xlink:href="#m00bba6ee04" x="566.125594" y="139.59018" style="fill: #60a5fa; stroke: #ffffff; stroke-width: 1.1"/>
     </g>
    </g>
-   <g id="PathCollection_m4">
-    <g clip-path="url(#p60f3b706b8)">
-     <use xlink:href="#m00bba6ee04" x="535.691509" y="143.532000" style="fill: #60a5fa; stroke: #ffffff; stroke-width: 1.1"/>
-    </g>
-   </g>
-   <g id="patch_m4">
-    <path d="M 560.700000 160.500000 
-L 539.691509 146.532000 
-" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linecap: round"/>
-   </g>
-   <g id="text_m4">
-    <!-- MiniMax M4 -->
-    <g style="fill: #64748b" transform="translate(563.700000 165.500000) scale(0.106 -0.106)">
-     <defs>
-      <path id="MapleMono-NF-CN-Medium-4d" d="M 3486 262 
-Q 3486 96 3405 16 
-Q 3326 -64 3159 -64 
-Q 2995 -64 2915 16 
-Q 2835 96 2835 262 
-L 2835 3977 
-L 2278 1903 
-Q 2246 1766 2154 1700 
-Q 2063 1634 1920 1634 
-Q 1777 1634 1685 1700 
-Q 1594 1766 1562 1903 
-L 1005 3977 
-L 1005 262 
-Q 1005 96 924 16 
-Q 845 -64 681 -64 
-Q 514 -64 434 16 
-Q 354 96 354 262 
-L 354 4122 
-Q 354 4431 495 4583 
-Q 635 4736 917 4736 
-Q 1139 4736 1267 4640 
-Q 1395 4544 1447 4343 
-L 1920 2541 
-L 2393 4343 
-Q 2445 4544 2579 4640 
-Q 2714 4736 2931 4736 
-Q 3207 4736 3346 4585 
-Q 3486 4435 3486 4130 
-L 3486 262 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#MapleMono-NF-CN-Medium-4d"/>
-     <use xlink:href="#MapleMono-NF-CN-Medium-69" transform="translate(60 0)"/>
-     <use xlink:href="#MapleMono-NF-CN-Medium-6e" transform="translate(120 0)"/>
-     <use xlink:href="#MapleMono-NF-CN-Medium-69" transform="translate(180 0)"/>
-     <use xlink:href="#MapleMono-NF-CN-Medium-4d" transform="translate(240 0)"/>
-     <use xlink:href="#MapleMono-NF-CN-Medium-61" transform="translate(300 0)"/>
-     <use xlink:href="#MapleMono-NF-CN-Medium-78" transform="translate(360 0)"/>
-     <use xlink:href="#MapleMono-NF-CN-Medium-20" transform="translate(420 0)"/>
-     <use xlink:href="#MapleMono-NF-CN-Medium-4d" transform="translate(480 0)"/>
-     <use xlink:href="#MapleMono-NF-CN-Medium-34" transform="translate(540 0)"/>
-    </g>
-   </g>
    <g id="text_20">
     <!-- ASR only -->
     <g style="fill: #1d4ed8" transform="translate(140.240844 332.545082) scale(0.12 -0.12)">
