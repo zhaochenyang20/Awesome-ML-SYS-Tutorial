@@ -396,7 +396,7 @@ Q 415.44 145.44 415.44 151.92
 L 415.44 190.8 
 Q 415.44 197.28 421.92 197.28 
 z
-" clip-path="url(#p8394792245)" style="fill: #ffffff; stroke: #8b4fc2; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p8394792245)" style="fill: #ffffff; stroke: #222222; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 479.52 197.28 
@@ -409,7 +409,7 @@ Q 473.04 145.44 473.04 151.92
 L 473.04 190.8 
 Q 473.04 197.28 479.52 197.28 
 z
-" clip-path="url(#p8394792245)" style="fill: #ffffff; stroke: #8b4fc2; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p8394792245)" style="fill: #ffffff; stroke: #222222; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 565.92 197.28 
@@ -422,7 +422,7 @@ Q 559.44 145.44 559.44 151.92
 L 559.44 190.8 
 Q 559.44 197.28 565.92 197.28 
 z
-" clip-path="url(#p8394792245)" style="fill: #ffffff; stroke: #1c9a6c; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p8394792245)" style="fill: #ffffff; stroke: #8c8c8c; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_2">
     <!-- Encode -->
@@ -911,7 +911,7 @@ z
    </g>
    <g id="text_5">
     <!-- First -->
-    <g style="fill: #8b4fc2" transform="translate(424.83 168.125625) scale(0.115 -0.115)">
+    <g style="fill: #222222" transform="translate(424.83 168.125625) scale(0.115 -0.115)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-46" d="M 1235 2746 
 L 2925 2746 
@@ -1041,7 +1041,7 @@ z
      <use xlink:href="#MapleMono-NF-CN-Medium-74" transform="translate(239.999939 0)"/>
     </g>
     <!-- token -->
-    <g style="fill: #8b4fc2" transform="translate(424.83 180.804375) scale(0.115 -0.115)">
+    <g style="fill: #222222" transform="translate(424.83 180.804375) scale(0.115 -0.115)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-6b" d="M 1267 269 
 Q 1267 96 1184 16 
@@ -1084,7 +1084,7 @@ z
    </g>
    <g id="text_6">
     <!-- Generate -->
-    <g style="fill: #8b4fc2" transform="translate(480.72 174.465) scale(0.115 -0.115)">
+    <g style="fill: #222222" transform="translate(480.72 174.465) scale(0.115 -0.115)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-47" d="M 2726 1696 
 Q 2726 1824 2662 1862 
@@ -1192,7 +1192,7 @@ z
    </g>
    <g id="text_7">
     <!-- Insert -->
-    <g style="fill: #1c9a6c" transform="translate(566.1 174.465) scale(0.115 -0.115)">
+    <g style="fill: #8c8c8c" transform="translate(566.1 174.465) scale(0.115 -0.115)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-49" d="M 2259 640 
 L 2880 640 
@@ -1980,7 +1980,7 @@ z
    </g>
    <g id="text_11">
     <!-- Revision -->
-    <g style="fill: #8b4fc2" transform="translate(447.12 133.245) scale(0.135 -0.135)">
+    <g style="fill: #222222" transform="translate(447.12 133.245) scale(0.135 -0.135)">
      <defs>
       <path id="MapleMono-NF-CN-Bold-76" d="M 390 3136 
 Q 358 3238 377 3321 
@@ -2077,7 +2077,7 @@ z
    </g>
    <g id="text_12">
     <!-- about 0.9 s -->
-    <g style="fill: #8b4fc2" transform="translate(443.22 89.979883) scale(0.11 -0.11)">
+    <g style="fill: #222222" transform="translate(443.22 89.979883) scale(0.11 -0.11)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-62" d="M 864 -64 
 Q 691 -64 611 19 
@@ -2174,7 +2174,7 @@ z
      <use xlink:href="#MapleMono-NF-CN-Medium-73" transform="translate(599.999847 0)"/>
     </g>
     <!-- grows with the text -->
-    <g style="fill: #8b4fc2" transform="translate(416.82 102.532773) scale(0.11 -0.11)">
+    <g style="fill: #222222" transform="translate(416.82 102.532773) scale(0.11 -0.11)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-77" d="M 211 3194 
 Q 186 3386 269 3485 
