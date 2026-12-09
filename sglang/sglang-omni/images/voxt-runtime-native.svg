@@ -1811,34 +1811,16 @@ z
     </g>
    </g>
    <g id="patch_11">
-    <path d="M 102.87 242.515984 
-Q 125.145 215.559184 146.095544 244.05752 
-" clip-path="url(#p3ccb36d234)" style="fill: none; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
-    <path d="M 144.958774 237.446336 
-L 146.095544 244.05752 
-L 140.124534 241.000226 
-z
-" clip-path="url(#p3ccb36d234)" style="fill: #2f6bde; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 102.85 242.52 L 102.85 228.50 L 147.45 228.50 L 147.45 238.56" clip-path="url(#p3ccb36d234)" style="fill: none; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 144.45 238.06 L 147.45 244.06 L 150.45 238.06 z" clip-path="url(#p3ccb36d234)" style="fill: #2f6bde; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_12">
-    <path d="M 214.245 231.301616 
-Q 236.52 204.344816 257.600531 237.705714 
-" clip-path="url(#p3ccb36d234)" style="fill: none; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
-    <path d="M 256.931539 231.030952 
-L 257.600531 237.705714 
-L 251.859326 234.23605 
-z
-" clip-path="url(#p3ccb36d234)" style="fill: #2f6bde; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 214.25 231.30 L 214.25 218.00 L 258.75 218.00 L 258.75 232.21" clip-path="url(#p3ccb36d234)" style="fill: none; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 255.75 231.71 L 258.75 237.71 L 261.75 231.71 z" clip-path="url(#p3ccb36d234)" style="fill: #2f6bde; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_13">
-    <path d="M 325.62 111.498318 
-Q 347.895 84.541518 369.752853 199.651219 
-" clip-path="url(#p3ccb36d234)" style="fill: none; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
-    <path d="M 371.580866 193.19689 
-L 369.752853 199.651219 
-L 365.686197 194.316212 
-z
-" clip-path="url(#p3ccb36d234)" style="fill: #2f6bde; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 325.65 111.50 L 325.65 104.50 L 370.15 104.50 L 370.15 194.15" clip-path="url(#p3ccb36d234)" style="fill: none; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 367.15 193.65 L 370.15 199.65 L 373.15 193.65 z" clip-path="url(#p3ccb36d234)" style="fill: #2f6bde; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_9">
     <defs>
@@ -2575,19 +2557,13 @@ z
     </g>
    </g>
    <g id="patch_19">
-    <path d="M 540 113.0112 
-Q 560.52 86.0544 580.53851 173.040093 
-" clip-path="url(#p508cf94ac4)" style="fill: none; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
-    <path d="M 582.116449 166.520115 
-L 580.53851 173.040093 
-L 576.269291 167.865755 
-z
-" clip-path="url(#p508cf94ac4)" style="fill: #2f6bde; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 540.00 113.01 L 540.00 104.80 L 581.05 104.80 L 581.05 167.54" clip-path="url(#p508cf94ac4)" style="fill: none; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 578.05 167.04 L 581.05 173.04 L 584.05 167.04 z" clip-path="url(#p508cf94ac4)" style="fill: #2f6bde; stroke: #2f6bde; stroke-width: 2; stroke-linecap: round"/>
    </g>
   </g>
   <g id="text_33">
-   <!-- From Swift to C++: faster, and less memory -->
-   <g style="fill: #222222" transform="translate(25.2 35.085) scale(0.19 -0.19)">
+   <!-- From Swift to C++: faster, with less memory -->
+   <g style="fill: #222222" transform="translate(25.200000 35.085) scale(0.19 -0.19)">
     <defs>
      <path id="MapleMono-NF-CN-Bold-46" d="M 1344 2771 
 L 2906 2771 
@@ -3336,49 +3312,44 @@ L 1946 1094
 L 2758 3328 
 z
 " transform="scale(0.015625)"/>
+     <path id="MapleMono-NF-CN-Bold-68" d="M1306 358Q1306 147 1200 42Q1094 -64 883 -64Q666 -64 563 42Q461 147 461 358V4320Q461 4531 560 4634Q659 4736 858 4736Q1050 4736 1165 4634Q1280 4531 1280 4320V2893Q1382 3219 1600 3402Q1818 3584 2138 3584Q2432 3584 2659 3485Q2886 3386 3050 3216Q3213 3046 3296 2810Q3379 2573 3379 2298V358Q3379 147 3277 42Q3174 -64 2957 -64Q2746 -64 2640 42Q2534 147 2534 358V2118Q2534 2240 2502 2362Q2470 2483 2406 2579Q2342 2675 2240 2733Q2138 2790 1990 2790Q1837 2790 1709 2726Q1581 2662 1491 2550Q1402 2438 1354 2301Q1306 2163 1306 2016Z" transform="scale(0.015625)"/>
     </defs>
     <use xlink:href="#MapleMono-NF-CN-Bold-46"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(59.999985 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6f" transform="translate(119.999969 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6d" transform="translate(179.999954 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(239.999939 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-53" transform="translate(299.999924 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-77" transform="translate(359.999908 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-69" transform="translate(419.999893 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-66" transform="translate(479.999878 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(539.999863 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(599.999847 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(659.999832 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6f" transform="translate(719.999817 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(779.999802 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-43" transform="translate(839.999786 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-2b" transform="translate(899.999771 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-2b" transform="translate(959.999756 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-3a" transform="translate(1019.999741 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(1079.999725 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-66" transform="translate(1139.99971 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-61" transform="translate(1199.999695 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(1259.99968 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(1319.999664 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(1379.999649 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(1439.999634 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-2c" transform="translate(1499.999619 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(1559.999603 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-61" transform="translate(1619.999588 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6e" transform="translate(1679.999573 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-64" transform="translate(1739.999557 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(1799.999542 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6c" transform="translate(1859.999527 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(1919.999512 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(1979.999496 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(2039.999481 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(2099.999466 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6d" transform="translate(2159.999451 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(2219.999435 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6d" transform="translate(2279.99942 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6f" transform="translate(2339.999405 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(2399.99939 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-79" transform="translate(2459.999374 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(60.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6f" transform="translate(120.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6d" transform="translate(180.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-53" transform="translate(300.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-77" transform="translate(360.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-69" transform="translate(420.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-66" transform="translate(480.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(540.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(660.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6f" transform="translate(720.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-43" transform="translate(840.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-2b" transform="translate(900.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-2b" transform="translate(960.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-3a" transform="translate(1020.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-66" transform="translate(1140.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-61" transform="translate(1200.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(1260.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(1320.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(1380.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(1440.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-2c" transform="translate(1500.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-77" transform="translate(1620.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-69" transform="translate(1680.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(1740.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-68" transform="translate(1800.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6c" transform="translate(1920.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(1980.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(2040.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(2100.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6d" transform="translate(2220.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(2280.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6d" transform="translate(2340.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6f" transform="translate(2400.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(2460.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-79" transform="translate(2520.000000 0)"/>
    </g>
   </g>
  </g>

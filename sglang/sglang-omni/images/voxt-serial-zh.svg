@@ -522,7 +522,7 @@ Q 415.44 145.44 415.44 151.92
 L 415.44 190.8 
 Q 415.44 197.28 421.92 197.28 
 z
-" clip-path="url(#p5068fd7590)" style="fill: #ffffff; stroke: #8b4fc2; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p5068fd7590)" style="fill: #ffffff; stroke: #222222; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 498.24 197.28 
@@ -535,7 +535,7 @@ Q 491.76 145.44 491.76 151.92
 L 491.76 190.8 
 Q 491.76 197.28 498.24 197.28 
 z
-" clip-path="url(#p5068fd7590)" style="fill: #ffffff; stroke: #8b4fc2; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p5068fd7590)" style="fill: #ffffff; stroke: #222222; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 571.68 197.28 
@@ -548,7 +548,7 @@ Q 565.2 145.44 565.2 151.92
 L 565.2 190.8 
 Q 565.2 197.28 571.68 197.28 
 z
-" clip-path="url(#p5068fd7590)" style="fill: #ffffff; stroke: #1c9a6c; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p5068fd7590)" style="fill: #ffffff; stroke: #8c8c8c; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_2">
     <!-- 编码 -->
@@ -2276,7 +2276,7 @@ z
    </g>
    <g id="text_5">
     <!-- 首 token -->
-    <g style="fill: #8b4fc2" transform="translate(420.24 174.921797) scale(0.13 -0.13)">
+    <g style="fill: #222222" transform="translate(420.24 174.921797) scale(0.13 -0.13)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-9996" d="M 2144 2163 
 L 2144 2163 
@@ -2646,7 +2646,7 @@ z
    </g>
    <g id="text_6">
     <!-- 生成 -->
-    <g style="fill: #8b4fc2" transform="translate(504.96 174.889297) scale(0.13 -0.13)">
+    <g style="fill: #222222" transform="translate(504.96 174.889297) scale(0.13 -0.13)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-751f" d="M 1971 3904 
 L 1971 3904 
@@ -2972,7 +2972,7 @@ z
    </g>
    <g id="text_7">
     <!-- 插入 -->
-    <g style="fill: #1c9a6c" transform="translate(576.24 174.941094) scale(0.13 -0.13)">
+    <g style="fill: #8c8c8c" transform="translate(576.24 174.941094) scale(0.13 -0.13)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-63d2" d="M 5939 5325 
 Q 5715 5267 5436 5216 
@@ -5947,7 +5947,7 @@ z
    </g>
    <g id="text_11">
     <!-- 润色 -->
-    <g style="fill: #8b4fc2" transform="translate(466.2 133.353633) scale(0.135 -0.135)">
+    <g style="fill: #222222" transform="translate(466.2 133.353633) scale(0.135 -0.135)">
      <defs>
       <path id="MapleMono-NF-CN-Bold-6da6" d="M 3475 2176 
 L 3475 2176 
@@ -6395,7 +6395,7 @@ z
    </g>
    <g id="text_12">
     <!-- 约 0.9 秒 -->
-    <g style="fill: #8b4fc2" transform="translate(450 90.176953) scale(0.12 -0.12)">
+    <g style="fill: #222222" transform="translate(450 90.176953) scale(0.12 -0.12)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-7ea6" d="M 1363 1350 
 L 1370 1357 
@@ -6666,7 +6666,7 @@ z
      <use xlink:href="#MapleMono-NF-CN-Medium-79d2" transform="translate(419.999908 0)"/>
     </g>
     <!-- 文本越长生成越久 -->
-    <g style="fill: #8b4fc2" transform="translate(424.8 103.587422) scale(0.12 -0.12)">
+    <g style="fill: #222222" transform="translate(424.8 103.587422) scale(0.12 -0.12)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-6587" d="M 5075 3725 
 Q 4826 3040 4470 2486 

@@ -211,7 +211,7 @@ Q 315.36 184.32 315.36 190.8
 L 315.36 213.84 
 Q 315.36 220.32 321.84 220.32 
 z
-" clip-path="url(#p4d5356a806)" style="fill: #ffffff; stroke: #1c9a6c; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p4d5356a806)" style="fill: #ffffff; stroke: #2f6bde; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
     <path d="M 367.2 220.32 
@@ -224,7 +224,7 @@ Q 360.72 184.32 360.72 190.8
 L 360.72 213.84 
 Q 360.72 220.32 367.2 220.32 
 z
-" clip-path="url(#p4d5356a806)" style="fill: #ffffff; stroke: #1c9a6c; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p4d5356a806)" style="fill: #ffffff; stroke: #2f6bde; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
     <path d="M 412.56 220.32 
@@ -237,7 +237,7 @@ Q 406.08 184.32 406.08 190.8
 L 406.08 213.84 
 Q 406.08 220.32 412.56 220.32 
 z
-" clip-path="url(#p4d5356a806)" style="fill: #ffffff; stroke: #1c9a6c; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p4d5356a806)" style="fill: #ffffff; stroke: #2f6bde; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
     <path d="M 457.92 220.32 
@@ -250,7 +250,7 @@ Q 451.44 184.32 451.44 190.8
 L 451.44 213.84 
 Q 451.44 220.32 457.92 220.32 
 z
-" clip-path="url(#p4d5356a806)" style="fill: #ffffff; stroke: #1c9a6c; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p4d5356a806)" style="fill: #ffffff; stroke: #2f6bde; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_18">
     <path d="M 503.28 220.32 
@@ -263,7 +263,7 @@ Q 496.8 184.32 496.8 190.8
 L 496.8 213.84 
 Q 496.8 220.32 503.28 220.32 
 z
-" clip-path="url(#p4d5356a806)" style="fill: #ffffff; stroke: #1c9a6c; stroke-width: 2.2; stroke-linejoin: miter"/>
+" clip-path="url(#p4d5356a806)" style="fill: #ffffff; stroke: #2f6bde; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_19">
     <path d="M 548.64 220.32 
@@ -648,7 +648,7 @@ z
    </g>
    <g id="text_5">
     <!-- Thursday -->
-    <g style="fill: #2f6bde" transform="translate(316.92 144.543023) scale(0.079 -0.079)">
+    <g style="fill: #2f6bde" transform="translate(320.332800 144.543023) scale(0.0648 -0.0648)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-54" d="M 1587 4032 
 L 653 4032 
@@ -1162,7 +1162,7 @@ z
    </g>
    <g id="text_13">
     <!-- Thursday -->
-    <g style="fill: #1c9a6c" transform="translate(316.92 204.303023) scale(0.079 -0.079)">
+    <g style="fill: #2f6bde" transform="translate(320.332800 204.303023) scale(0.0648 -0.0648)">
      <use xlink:href="#MapleMono-NF-CN-Medium-54"/>
      <use xlink:href="#MapleMono-NF-CN-Medium-68" transform="translate(59.999985 0)"/>
      <use xlink:href="#MapleMono-NF-CN-Medium-75" transform="translate(119.999969 0)"/>
@@ -1175,14 +1175,14 @@ z
    </g>
    <g id="text_14">
     <!-- at -->
-    <g style="fill: #1c9a6c" transform="translate(376.5 204.453) scale(0.079 -0.079)">
+    <g style="fill: #2f6bde" transform="translate(376.5 204.453) scale(0.079 -0.079)">
      <use xlink:href="#MapleMono-NF-CN-Medium-61"/>
      <use xlink:href="#MapleMono-NF-CN-Medium-74" transform="translate(59.999985 0)"/>
     </g>
    </g>
    <g id="text_15">
     <!-- three -->
-    <g style="fill: #1c9a6c" transform="translate(414.75 204.453) scale(0.079 -0.079)">
+    <g style="fill: #2f6bde" transform="translate(414.75 204.453) scale(0.079 -0.079)">
      <use xlink:href="#MapleMono-NF-CN-Medium-74"/>
      <use xlink:href="#MapleMono-NF-CN-Medium-68" transform="translate(59.999985 0)"/>
      <use xlink:href="#MapleMono-NF-CN-Medium-72" transform="translate(119.999969 0)"/>
@@ -1192,13 +1192,13 @@ z
    </g>
    <g id="text_16">
     <!-- , -->
-    <g style="fill: #1c9a6c" transform="translate(469.59 204.129594) scale(0.079 -0.079)">
+    <g style="fill: #2f6bde" transform="translate(469.59 204.129594) scale(0.079 -0.079)">
      <use xlink:href="#MapleMono-NF-CN-Medium-2c"/>
     </g>
    </g>
    <g id="text_17">
     <!-- same -->
-    <g style="fill: #1c9a6c" transform="translate(507.84 204.453) scale(0.079 -0.079)">
+    <g style="fill: #2f6bde" transform="translate(507.84 204.453) scale(0.079 -0.079)">
      <use xlink:href="#MapleMono-NF-CN-Medium-73"/>
      <use xlink:href="#MapleMono-NF-CN-Medium-61" transform="translate(59.999985 0)"/>
      <use xlink:href="#MapleMono-NF-CN-Medium-6d" transform="translate(119.999969 0)"/>
@@ -2172,7 +2172,7 @@ z
    </g>
    <g id="text_24">
     <!-- match the draft: accepted -->
-    <g style="fill: #1c9a6c" transform="translate(340.35 238.6025) scale(0.115 -0.115)">
+    <g style="fill: #2f6bde" transform="translate(340.35 238.6025) scale(0.115 -0.115)">
      <defs>
       <path id="MapleMono-NF-CN-Medium-20" transform="scale(0.015625)"/>
       <path id="MapleMono-NF-CN-Medium-66" d="M 589 2368 
