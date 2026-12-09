@@ -1,8 +1,5 @@
 # Voxt: Extending the Quality-Latency Frontier of Speech Dictation
 
-<!-- TODO: Replace YOUTUBE_VIDEO_ID with the Voxt demo YouTube video ID -->
-[![Voxt Demo Video (YouTube placeholder)](https://img.youtube.com/vi/YOUTUBE_VIDEO_ID/hqdefault.jpg)](https://youtu.be/YOUTUBE_VIDEO_ID)
-
 As large models take on more complex tasks, delivering rich context to machines is becoming a primary bottleneck in daily work. Specifying architecture constraints for a coding agent, writing a code review, or capturing an emerging design all require transferring large blocks of background information—far beyond typing a few search keywords. Speaking naturally produces two to three hundred words per minute and lets ideas unfold continuously, whereas a keyboard forces thoughts to be compressed into polished prose and entered at finger speed.
 
 Automatic speech recognition (ASR) has long been accurate, yet most people still avoid voice input for everyday writing. Spoken expression and written text differ inherently. Utterances arrive as noisy drafts filled with pauses, fillers, repetitions, and mid-sentence self-corrections: saying “Move the review to Tuesday, sorry, Thursday” is completely natural, while the intended message is simply “Move the review to Thursday.” Traditional voice input tools stop at verbatim transcription. On AASR-Bench, even highly accurate verbatim transcripts score only 40–47 out of 100, pushing the cleanup work back onto the user. If that is all voice input can deliver, most users quickly return to the keyboard.
@@ -14,6 +11,10 @@ LLMs make it possible for the first time to compile noisy speech into clean writ
 - **Speech recognition:** On an M4, median wait after stop fell from 1,502 ms to **226 ms**, adding just **2 ms** per extra second of speech; even a continuous 20-minute dictation waits only **0.23 s**.
 - **LLM revision:** With self-hosted DeepSeek V4.1 Flash, in-speech speculative generation and multi-turn incremental revision cut median wait from 688 ms to **358 ms** on short dictations, and from 52.55 s to **0.38 s** on 40-minute dictations.
 - **End to end:** On an M5 Max, Voxt waits **0.13 s** for recognition alone, reaches 71.77 in **0.79 s** with locally deployed Qwen3-4B, 78.16 in **0.32 s** with the DeepSeek V4.1 Flash API, and **88.04** in **0.60 s** with self-hosted Gemma 4 31B, forming the entire quality–latency Pareto frontier.
+
+<!-- TODO: Replace YOUTUBE_VIDEO_ID with the Voxt demo YouTube video ID -->
+[![Voxt Demo Video (YouTube placeholder)](https://img.youtube.com/vi/YOUTUBE_VIDEO_ID/hqdefault.jpg)](https://youtu.be/YOUTUBE_VIDEO_ID)
+
 
 ## Problem Scope: Decoupled Pipeline and Linear Wait
 
