@@ -23,10 +23,10 @@ In theory, a native end-to-end audio language model could map raw audio directly
 Voxt therefore decouples dictation into two independently replaceable stages: **recognition** and **revision**. Recognition runs locally on macOS by default via SGLang Omni's standalone C++ runtime (supporting more than ten models including Qwen3-ASR, MOSS-Transcribe-Diarize, and Whisper), with options for built-in macOS dictation or remote services. Transcripts are then revised through a unified interface (OpenAI-compatible APIs or the Anthropic Messages API) backed by either a local model or a cloud LLM. Users can keep both stages on-device for fully offline operation, or pair local recognition with a remote LLM so that only transcripts—never raw audio—leave the machine.
 
 <p align="center">
-  <img src="images/voxt-overview.svg" alt="Overview of Voxt as an open-source macOS voice agent built on SGLang Omni: live speech or selected text from any macOS app enters a decoupled on-device ASR and pluggable LLM engine that advances computation during speech to power Transcribe, Translate, and Rewrite." width="92%">
+  <img src="images/voxt-overview.svg" alt="Overview of Voxt as an open-source macOS voice agent built on SGLang Omni: live speech or selected text from any macOS app goes into on-device ASR and a pluggable LLM, which start working while you speak and serve Transcribe, Translate, and Rewrite." width="92%">
 </p>
 
-*Voxt overview: one decoupled on-device ASR and pluggable LLM engine powering Transcribe, Translate, and Rewrite; this post focuses on the latency-critical dictation path.*
+*Voxt overview: on-device ASR and a pluggable LLM, shared by Transcribe, Translate, and Rewrite. This post covers the dictation path, where latency matters most.*
 
 Initially, this pipeline was strictly serial: the app only recorded while the user spoke, then ran full audio encoding, prefill, and decoding after stop, followed by a full-text LLM rewrite. Ordinary dictations waited more than two seconds, and long recordings waited tens of seconds. Moving the bulk of both stages into speech time leaves only verification and a short tail after stop:
 
@@ -155,7 +155,7 @@ Segmentation also yielded an unexpected quality gain: **the longer a single revi
   <img src="images/voxt-revision-copying.svg" alt="Share of self-correction and filler markers left in output grouped by transcript length. One whole request after stop rises from 8% under 200 characters to 36% above 1,600 characters, whereas per-piece requests stay between 6% and 23%." width="66%">
 </p>
 
-*Self-correction and filler markers remaining in outputs by transcript length: longer single requests trigger higher copy-through rates, which per-piece revision curbs.*
+*Self-correction and filler markers remaining in outputs by transcript length: the longer a single request, the more of them it copies through; per-piece revision cuts that.*
 
 ### Prompt Design: Rules and Demonstrations
 

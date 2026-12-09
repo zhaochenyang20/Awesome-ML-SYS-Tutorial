@@ -2955,8 +2955,8 @@ z
    </g>
   </g>
   <g id="text_21">
-   <!-- Request length and the markers left in the output -->
-   <g style="fill: #1e293b" transform="translate(25.2 34.803281) scale(0.18 -0.18)">
+   <!-- Request length and leftover self-corrections and fillers -->
+   <g style="fill: #1e293b" transform="translate(25.200000 34.803281) scale(0.18 -0.18)">
     <defs>
      <path id="MapleMono-NF-CN-Bold-52" d="M 1318 2650 
 L 2042 2650 
@@ -3746,56 +3746,60 @@ Q 2458 2630 2336 2716
 Q 2214 2803 2029 2803 
 z
 " transform="scale(0.015625)"/>
+     <path id="MapleMono-NF-CN-Bold-76" d="M390 3136Q358 3238 378 3322Q397 3405 451 3462Q506 3520 589 3552Q672 3584 762 3584Q902 3584 1005 3504Q1107 3424 1158 3283L1805 1382Q1843 1274 1920 1274Q1997 1274 2035 1382L2682 3283Q2733 3424 2835 3504Q2938 3584 3078 3584Q3168 3584 3251 3552Q3334 3520 3389 3462Q3443 3405 3462 3322Q3482 3238 3450 3136L2464 352Q2387 147 2262 42Q2138 -64 1920 -64Q1702 -64 1578 42Q1453 147 1376 352Z" transform="scale(0.015625)"/>
+     <path id="MapleMono-NF-CN-Bold-2d" d="M768 1734Q576 1734 483 1827Q390 1920 390 2112Q390 2304 483 2397Q576 2490 768 2490H3072Q3264 2490 3357 2397Q3450 2304 3450 2112Q3450 1920 3357 1827Q3264 1734 3072 1734Z" transform="scale(0.015625)"/>
+     <path id="MapleMono-NF-CN-Bold-63" d="M397 1773Q397 2253 525 2598Q653 2944 867 3162Q1082 3379 1373 3482Q1664 3584 1997 3584Q2272 3584 2490 3530Q2707 3475 2870 3382Q3034 3290 3136 3174Q3238 3059 3290 2944Q3360 2765 3312 2614Q3264 2464 3117 2394Q3008 2342 2883 2358Q2758 2374 2688 2483Q2598 2630 2442 2717Q2285 2803 2067 2803Q1907 2803 1757 2749Q1606 2694 1494 2566Q1382 2438 1315 2240Q1248 2042 1248 1760Q1248 1498 1312 1296Q1376 1094 1485 966Q1594 838 1738 778Q1882 717 2048 717Q2221 717 2378 752Q2534 787 2662 896Q2771 986 2915 1005Q3059 1024 3187 928Q3245 883 3277 819Q3309 755 3318 678Q3328 602 3309 525Q3290 448 3232 384Q3110 237 2976 147Q2842 58 2694 10Q2547 -38 2387 -51Q2227 -64 2054 -64Q1690 -64 1386 45Q1082 154 864 378Q646 602 522 947Q397 1293 397 1773Z" transform="scale(0.015625)"/>
     </defs>
     <use xlink:href="#MapleMono-NF-CN-Bold-52"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(59.999985 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-71" transform="translate(119.999969 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-75" transform="translate(179.999954 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(239.999939 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(299.999924 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(359.999908 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(419.999893 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6c" transform="translate(479.999878 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(539.999863 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6e" transform="translate(599.999847 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-67" transform="translate(659.999832 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(719.999817 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-68" transform="translate(779.999802 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(839.999786 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-61" transform="translate(899.999771 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6e" transform="translate(959.999756 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-64" transform="translate(1019.999741 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(1079.999725 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(1139.99971 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-68" transform="translate(1199.999695 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(1259.99968 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(1319.999664 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6d" transform="translate(1379.999649 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-61" transform="translate(1439.999634 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(1499.999619 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6b" transform="translate(1559.999603 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(1619.999588 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(1679.999573 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(1739.999557 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(1799.999542 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6c" transform="translate(1859.999527 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(1919.999512 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-66" transform="translate(1979.999496 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(2039.999481 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(2099.999466 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-69" transform="translate(2159.999451 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6e" transform="translate(2219.999435 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(2279.99942 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(2339.999405 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-68" transform="translate(2399.99939 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(2459.999374 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-20" transform="translate(2519.999359 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-6f" transform="translate(2579.999344 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-75" transform="translate(2639.999329 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(2699.999313 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-70" transform="translate(2759.999298 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-75" transform="translate(2819.999283 0)"/>
-    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(2879.999268 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(60.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-71" transform="translate(120.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-75" transform="translate(180.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(240.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(300.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(360.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6c" transform="translate(480.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(540.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6e" transform="translate(600.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-67" transform="translate(660.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(720.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-68" transform="translate(780.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-61" transform="translate(900.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6e" transform="translate(960.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-64" transform="translate(1020.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6c" transform="translate(1140.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(1200.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-66" transform="translate(1260.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(1320.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6f" transform="translate(1380.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-76" transform="translate(1440.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(1500.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(1560.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(1680.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(1740.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6c" transform="translate(1800.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-66" transform="translate(1860.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-2d" transform="translate(1920.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-63" transform="translate(1980.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6f" transform="translate(2040.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(2100.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(2160.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(2220.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-63" transform="translate(2280.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-74" transform="translate(2340.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-69" transform="translate(2400.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6f" transform="translate(2460.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6e" transform="translate(2520.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(2580.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-61" transform="translate(2700.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6e" transform="translate(2760.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-64" transform="translate(2820.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-66" transform="translate(2940.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-69" transform="translate(3000.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6c" transform="translate(3060.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-6c" transform="translate(3120.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-65" transform="translate(3180.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-72" transform="translate(3240.000000 0)"/>
+    <use xlink:href="#MapleMono-NF-CN-Bold-73" transform="translate(3300.000000 0)"/>
    </g>
   </g>
  </g>
