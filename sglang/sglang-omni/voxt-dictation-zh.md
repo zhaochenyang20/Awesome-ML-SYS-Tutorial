@@ -1,26 +1,31 @@
-# 听写不是转录：在说话期间完成语音识别与 LLM 润色
+# Voxt：拓展语音听写的质量与延迟前沿
+
+<!-- TODO: 替换为 Voxt 演示视频的 YouTube 链接与视频 ID -->
+[![Voxt 演示视频（待填入 YouTube 链接）](https://img.youtube.com/vi/YOUTUBE_VIDEO_ID/hqdefault.jpg)](https://youtu.be/YOUTUBE_VIDEO_ID)
 
 随着大模型开始承接越来越复杂的任务，向机器交付完整 context 正在成为日常工作的新瓶颈。无论是给 coding agent 交代需求与约束、撰写 code review，还是记录临时成型的技术方案，我们都需要持续输出大段背景信息，远非过去输入几个关键词即可完成。开口说话每分钟可以顺畅输出两三百个字，思路也能连贯推进；但在键盘前，我们不得不先把想法整理成书面语再逐字录入，最日常的输入通道因此受限于手指的录入速度。
 
-语音识别的准确率早已足够高，但日常写作中采用语音输入的用户依然不多。口语与书面语本就是两套不同的协议：脱口而出的“把评审挪到周二，不对，周四”夹杂着停顿、语气词与中途改口，最终需要发出的却只有“把评审挪到周四”。传统的语音输入工具只负责忠实转录，在 AASR-Bench 上，即便识别准确率很高的逐字稿也只能获得 40 到 47 分（满分 100），余下的整理工作全部留给用户手动编辑。一旦需要反复回头修改，大多数用户就会放弃语音输入，重新回到键盘。
+语音识别的准确率早已足够高，但日常写作中采用语音输入的用户依然不多。口语表达与书面文本存在天然差异：脱口而出的“把评审挪到周二，不对，周四”夹杂着停顿、语气词与中途改口，而最终需要发出的却只有“把评审挪到周四”。传统的语音输入工具只忠于音频原文，在 AASR-Bench 上，即便识别准确率很高的逐字稿也只能获得 40 到 47 分（满分 100），余下的整理工作全部留给用户手动编辑。如果语音输入法只能做到这一步，大多数用户很快就会重新回到键盘。
 
-LLM 第一次让系统具备了将充满噪声的口语实时改写为书面终稿的能力，使语音有望成为带宽高于键盘的输入层。但如果将语音识别（ASR）与 LLM 润色串行排在停止录音之后，一个结构性矛盾便随之出现：两个模型都必须等待用户按下停止键才开始处理整段输入，录音越长，识别耗时越久，LLM 重写全文的耗时也越久，等待时间随录音时长线性增长（$`O(T)`$）。语音本应最擅长表达长而复杂的思路，传统串行流水线却让更长的表达付出更长的等待，最终再次限制了语音输入的实用范围。
+LLM 第一次让系统具备了将充满噪声的口语实时改写为书面终稿的能力，使语音有望成为带宽高于键盘的输入层。但如果将语音识别（ASR）与 LLM 润色串行排在停止录音之后，一个矛盾便随之出现：两个模型都必须等待用户按下停止键才开始处理整段输入，录音越长，识别耗时越久，LLM 重写全文的耗时也越久，等待时间随录音时长按 $O(T)$ 线性增长。语音本应最擅长表达长而复杂的思路，传统串行流水线却让更长的表达付出更长的等待，最终再次限制了语音输入的实用范围。
 
-[Voxt](https://github.com/sgl-project/sglang-omni/tree/main/Voxt) 是一款基于 [SGLang Omni](https://github.com/sgl-project/sglang-omni) 的 macOS 开源听写应用。在将端侧推理一路优化至 Apple Silicon 的硬件上限之后，我们验证了一个更根本的系统判断：**单纯压缩单次推理耗时无法消除线性等待；只有把说话过程转化为并行计算窗口，让识别与润色在停止录音之前就基本完成，停止后的等待才能降至与录音长度无关的常数级（$`O(1)`$）。**
+[Voxt](https://github.com/sgl-project/sglang-omni/tree/main/Voxt) 是一款基于 [SGLang Omni](https://github.com/sgl-project/sglang-omni) 的 macOS 开源 voice agent 应用，主要实现语音转录、任意语言翻译与语音改写三项核心功能。本文聚焦其中对实时交互要求最高的语音听写链路。在将端侧推理一路优化至 Apple Silicon 的硬件上限之后，我们验证了一个更根本的系统判断：**单纯压缩单次推理耗时无法消除线性等待；只有把说话过程转化为并行计算窗口，让识别与润色在停止录音之前就基本完成，停止后的等待才能降至与录音长度无关的 $O(1)$ 常数级。**
 
 - **语音识别**：在 M4 上将停止后的等待中位数从 1,502 ms 降至 **226 ms**，录音每延长一秒仅增加 **2 ms**；连续口述 20 分钟，停止后也只需等待 **0.23 s**。
-- **LLM 润色**：通过说话期间的投机生成与多轮增量润色，短听写中位等待从 688 ms 降至 **358 ms**，40 分钟长听写从 52.55 s 降至 **0.38 s**。
-- **端到端表现**：在 M5 Max 上，Voxt 仅识别等待 **0.13 s**，接入 DeepSeek V4.1 Flash 最快 **0.32 s**（78.16 分），接入自部署的 Gemma 4 31B 在 **0.60 s** 内达到 **88.04 分**（三评审均值），构成了质量与延迟的完整 Pareto frontier。
-
-<p align="center">
-  <img src="images/voxt-ui-a.png" alt="Voxt 的听写浮窗，显示实时转录稿，以及插入到光标处、已去掉改口的润色后句子" width="80%">
-</p>
+- **LLM 润色**：基于自部署的 DeepSeek V4.1 Flash，通过说话期间的投机生成与多轮增量润色，短听写中位等待从 688 ms 降至 **358 ms**，40 分钟长听写从 52.55 s 降至 **0.38 s**。
+- **端到端表现**：在 M5 Max 上，Voxt 仅识别等待 **0.13 s**，搭配本地部署的 Qwen3-4B 在 **0.79 s** 内达到 71.77 分，接入 DeepSeek V4.1 Flash API 最快 **0.32 s** 达到 78.16 分，接入自部署的 Gemma 4 31B 在 **0.60 s** 内达到 **88.04 分**，构成了质量与延迟的完整 Pareto frontier。
 
 ## 问题边界：解耦流水线与线性等待
 
-原生端到端音频语言模型理论上可以直接从声波一步生成目标文本，同时利用重音、停顿与语调等声学线索。但在当前的笔记本电脑上，统一内存和算力难以承载一个同时具备强声学理解与精细文本编辑能力的大模型；如果将每一秒原始音频都上传云端，又无法满足音频数据留在本机的隐私要求。此外，端侧语音模型与通用 LLM 的演进节奏彼此独立，绑定在单一闭源系统中意味着用户既无法自主切换模型，也难以控制数据边界。
+原生端到端音频语言模型虽然理论上可以直接从声波一步生成目标文本，同时利用重音、停顿与语调等声学线索，但在当前的笔记本电脑上，统一内存和有限的算力都难以承载一个同时具备强声学理解与精细文本编辑能力的大模型；如果将每一秒原始音频都上传云端，又无法满足音频数据留在本机的隐私要求。此外，端侧语音模型与通用 LLM 的演进节奏彼此独立，绑定在单一闭源系统中意味着用户既无法自主切换模型，也难以控制数据边界。
 
-因此，Voxt 将听写拆分为**识别**与**润色**两个可独立替换的 stage。识别默认运行在 Mac 本机的 SGLang Omni 独立 C++ runtime 上（支持 Qwen3-ASR、MOSS-Transcribe-Diarize、Whisper 等十多种模型），也允许切换为 macOS 系统听写或远程服务；识别产出的转录稿随后通过统一接口（OpenAI 兼容接口或 Anthropic Messages API）交给用户选定的本地模型或云端 LLM 完成润色。用户既可以将两步全部留在本机实现完全离线，也可以在本地完成识别后仅向云端发送转录文本，使原始语音始终留在设备上。
+因此，Voxt 将听写拆分为**识别**与**润色**两个可独立替换的阶段。识别默认运行在 Mac 本机的 SGLang Omni 独立 C++ runtime 上（支持 Qwen3-ASR、MOSS-Transcribe-Diarize、Whisper 等十多种模型），也允许切换为 macOS 系统听写或远程服务；识别产出的转录稿随后通过统一接口（OpenAI 兼容接口或 Anthropic Messages API）交给用户选定的本地模型或云端 LLM 完成润色。用户既可以将两步全部留在本机实现完全离线，也可以在本地完成识别后仅向云端发送转录文本，使原始语音始终留在设备上。
+
+<p align="center">
+  <img src="images/voxt-overview-zh.svg" alt="Voxt 整体架构示意图：在任意 macOS 应用内通过快捷键触发实时语音流或搭配选中文本，由本地语音识别与可插拔 LLM 组成的解耦引擎在说话期间推进计算，支撑转录、翻译与改写三大核心能力。" width="92%">
+</p>
+
+*Voxt 整体架构：统一端侧识别与可插拔 LLM 底座，支撑转录、翻译与改写三大能力；本文聚焦其中对延迟最敏感的转录链路。*
 
 最初这套流水线完全串行：说话期间应用仅进行录音，停止后先对整段音频依次执行 encode、prefill 和 decode，再将整份转录稿交由 LLM 重写一遍。普通长度的听写在停止后往往需要等待两秒以上，长录音甚至会延长至数十秒。将识别与润色的主要计算前移至说话期间后，停止线右侧只剩结果核对与末尾极短一段音频的处理：
 
@@ -60,9 +65,9 @@ LLM 第一次让系统具备了将充满噪声的口语实时改写为书面终�
 
 首先是进程隔离与 runtime 重写。Voxt 1.x 采用 MLX Audio Swift 在应用主进程内运行推理，随后我们将推理逻辑剥离为独立的 C++ 服务（[#2577](https://github.com/sgl-project/sglang-omni/pull/2577)）。在 24 GB 内存的 M5 上运行 4-bit Qwen3-ASR-0.6B，短、中、长三组音频（2–78 s）的中位延迟分别下降 42%、43% 和 65%（长音频从 3,282 ms 降至 1,147 ms），吞吐从每秒处理 22.0 秒音频提升至 51.2 秒，峰值内存也从 4.24 GB 降至 2.32 GB，因为独立服务每次请求结束后会立即将空闲 MLX buffer 归还系统，应用闲置时也能直接停止该进程以回收全部内存。
 
-其次是缓解 decode 阶段的内存带宽瓶颈。Qwen3-ASR 依次执行三个步骤：audio encoder 按 8 秒窗口处理 log-mel 特征（音频切帧后按频段计算的对数能量），decoder 对全部音频向量与 prompt 执行 prefill（每秒音频约 14 个 token），随后逐个 token 自回归 decode。Decode 每生成一个 token 都需要从统一内存中读取整套权重——6-bit 1.7B 模型每步读取约 1.40 GB，而 M4 实测读取带宽峰值约为 98.2 GB/s，仅读取一遍权重就至少耗时 14.3 ms。我们在 [#3285](https://github.com/sgl-project/sglang-omni/pull/3285) 中按 DFlash 实现了 speculative decoding（训练细节见[配套文章](../speculative-decoding/spec-decode-speech.md)）：由 1,600 小时中英日数据训练的轻量 draft model 读取识别模型的 hidden states，一次提出 7 个候选 token，识别模型将已验证的锚点与 7 个候选拼成 8-token block 做一次 forward 校验。由于校验 8 个 token 与生成 1 个 token 读取的权重总量相同，单步耗时相近，却能平均每轮确认 5.5 个 token。在 M5 上，8-bit 1.7B 的 decode 吞吐从 57 tok/s 提升至 189 tok/s（3.3×）；在 M4 上，150 条语音的中位等待从 1,502 ms 降至 915 ms；在 M5 Max 上，开启 speculative decoding 使端到端 P95 插入延迟从 0.55 s 降至 0.21 s。
+其次是缓解 decode 阶段的内存带宽瓶颈。Qwen3-ASR 依次执行三个步骤：audio encoder 按 8 秒窗口处理 log-mel 特征，decoder 对全部 audio token 与 prompt 执行 prefill（每秒音频约 14 个 token），随后逐个 token 自回归 decode。Decode 每生成一个 token 都需要从内存中读取整套权重，6-bit 1.7B 模型每步读取约 1.40 GB，而 M4 读取带宽峰值约为 98.2 GB/s，仅读取一遍权重就至少耗时 14.3 ms。我们在 [#3285](https://github.com/sgl-project/sglang-omni/pull/3285) 中按 DFlash 实现了 speculative decoding（训练细节见[配套文章](../speculative-decoding/spec-decode-speech.md)）：由 1,600 小时中英日数据训练的轻量 draft model 读取识别模型的 hidden states，一次提出 7 个候选 token，识别模型将已验证的锚点与 7 个候选拼成 8-token block 做一次 forward 校验。校验 8 个 token 与生成 1 个 token 读取的权重总量相同，因此校验的耗时与生成相近，但每轮平均能确认 5.5 个 token。在 M5 上，8-bit 1.7B 的 decode 吞吐从 57 tok/s 提升至 189 tok/s（3.3×）；在 M4 上，150 条语音的中位等待从 1,502 ms 降至 915 ms。
 
-紧接着我们合入了 FP16 audio encoder、MLX 融合算子与 queued decode 等原生栈优化（[#4181](https://github.com/sgl-project/sglang-omni/pull/4181)–[#4190](https://github.com/sgl-project/sglang-omni/pull/4190)，中位等待降至 770 ms），同时也在实验分支上针对 Apple Silicon 编写了自定义 Metal 与 NAX kernel，在 M5 Pro 上可将识别推理进一步提速 1.31×–1.47×（具体硬件瓶颈剖析见[附录](#附录apple-silicon-硬件瓶颈与复现索引)）。但随着单步计算逼近硬件上限，直接加速的局限变得十分清晰：1.7B 模型的 decode 在原版 MLX 上已占满约 90% 的实测带宽，换到参数更小的 0.6B 模型后，M5 Max 又受限于约 148 处依赖 GPU dispatch 的固定开销；与此同时，encode 与 prefill 本身已占据 392 条 CI 语料总耗时的近一半（115 / 250 s），在配置 463 个专业词典词条时，prefill 更会为每次听写增加约 2.3 s 等待，使 speculative decoding 的整体加速比从 1.76× 降至 1.27×。只要停止录音后必须从头处理整段音频，录音每延长一秒就会增加 44 ms 等待。正因单步优化无法改变 $`O(T)`$ 的复杂度，这套强耦合底层硬件的自定义 Metal kernel 最终保留在实验分支，未合入主线。
+紧接着我们合入了 FP16 audio encoder、MLX 融合算子与 queued decode 等原生栈优化（[#4181](https://github.com/sgl-project/sglang-omni/pull/4181)–[#4190](https://github.com/sgl-project/sglang-omni/pull/4190)，中位等待降至 770 ms），同时也在实验分支上针对 Apple Silicon 编写了自定义 Metal 与 NAX kernel，在 M5 Pro 上可将识别推理进一步提速 1.31×–1.47×（具体硬件瓶颈剖析见[附录](#附录apple-silicon-硬件瓶颈与复现索引)）。但随着单步计算逼近硬件上限，直接加速的局限变得十分清晰：1.7B 模型的 decode 已能占满约 90% 的带宽，换到参数更小的 0.6B 模型后，规模较大的 M5 Max 又受限于每步约 148 处 GPU dispatch 的串行依赖开销；与此同时，encode 与 prefill 本身已占据 392 条 CI 语料总耗时的近一半（115 / 250 s），在配置 463 个 ASR 词典词条时，带有词典的 prefill 会让每次听写额外增加约 2.3 s 等待，使 speculative decoding 的整体加速比从 1.76× 降至 1.27×。只要停止录音后必须从头处理整段音频，录音每延长一秒就会增加 44 ms 等待。正因如此，单步优化无法改变 $O(T)$ 的复杂度，这套与硬件强相关的自定义 Metal kernel 最终保留在实验分支，未合入主线。
 
 ### 说话期间的计算复用与后台 decode
 
@@ -88,7 +93,15 @@ LLM 第一次让系统具备了将充满噪声的口语实时改写为书面终�
 
 *中位等待时间与错误率，加速版本对应上文累积表最后一行（模拟开启润色）。*
 
-按总时长 $`T`$ 与停止时剩余未定稿音频时长 $`r`$（单位秒）拟合中位等待，加速版本将普通 decode 每多一秒增加约 100 ms 的斜率（$`w_{\text{plain}} \approx 37 + 104.9T`$，分段后 $`258 + 97.3r`$）降至每多一秒仅增 2.7 ms（$`w_{\text{fast}} \approx 192 + 2.7T`$，分段后 $`188 + 4.0r`$）。无论连续口述一分钟还是二十分钟，识别停止后的等待都稳定在 0.2 秒左右，且准确率没有下降。
+按总时长 $T$ 与停止时剩余未定稿音频时长 $r$（单位均为秒）对中位等待（单位毫秒）做线性拟合，结果如下：
+
+$$
+w_{\text{plain}} \approx \begin{cases} 37 + 104.9\,T & \text{未分段} \\ 258 + 97.3\,r & \text{分段后} \end{cases}
+\qquad
+w_{\text{fast}} \approx \begin{cases} 192 + 2.7\,T & \text{未分段} \\ 188 + 4.0\,r & \text{分段后} \end{cases}
+$$
+
+加速版本将普通 decode 每多一秒增加约 100 ms 的斜率降至每多一秒仅增 2.7 ms。无论连续口述一分钟还是二十分钟，识别停止后的等待都稳定在 0.2 秒左右，且准确率没有下降。
 
 ## LLM 润色：提前生成与质量权衡
 
@@ -96,9 +109,15 @@ LLM 第一次让系统具备了将充满噪声的口语实时改写为书面终�
 
 ### 为什么 Prefill Cache 解决不了长听写延迟
 
-一次润色请求的总等待近似等于首 token 延迟（TTFT）与后续逐字 decode 耗时之和：$`t_{\text{total}} \approx t_{\text{TTFT}} + L \cdot t_{\text{dec}}`$。短听写中 TTFT 确实占去一半以上时间（Claude Haiku 5.5 润色短听写，TTFT 中位数 548 ms，总耗时约 900 ms），但随着录音拉长，输出长度 $`L`$ 与录音时长成正比，自回归 decode 会迅速占据几乎全部时间。在自部署的 DeepSeek V4.1 Flash 上，5 分钟听写的 TTFT 仅需 0.13 s，随后的 6.73 s 全部消耗在生成 938 个输出 token 上；到 40 分钟时，总等待达到 52.55 s，而 TTFT 只占 0.38 s。
+一次润色请求的总等待近似等于首 token 延迟（TTFT）与后续逐字 decode 耗时之和：
 
-这解释了为什么在长文档问答或 RAG 场景中效果显著的 prompt cache 预热，在长听写润色中几乎无效：即便将 $`t_{\text{TTFT}}`$ 压缩至零，5 分钟听写也只节省不到 2% 的时间，因为停止后要生成的 938 个输出 token 一个都没有减少。我们在 30 秒、5 分钟和 40 分钟三组各 30 条拼接听写上对比了说话期间反复 prefill（Prefill 0）与提前生成两类策略：
+$$
+t_{\text{total}} \approx t_{\text{TTFT}} + L \cdot t_{\text{dec}}
+$$
+
+短听写中 TTFT 确实占去一半以上时间（Claude Haiku 5.5 润色短听写，TTFT 中位数 548 ms，总耗时约 900 ms），但随着录音拉长，输出长度 $L$ 与录音时长成正比，自回归 decode 会迅速占据几乎全部时间。在自部署的 DeepSeek V4.1 Flash 上，5 分钟听写的 TTFT 仅需 0.13 s，随后的 6.73 s 全部消耗在生成 938 个输出 token 上；到 40 分钟时，总等待达到 52.55 s，而 TTFT 只占 0.38 s。
+
+这解释了为什么在长文档问答或 RAG 场景中效果显著的 prompt cache 预热，在长听写润色中几乎无效：即便将 TTFT 压缩至零，5 分钟听写也只节省不到 2% 的时间，因为停止后要生成的 938 个输出 token 一个都没有减少。我们在 30 秒、5 分钟和 40 分钟三组各 30 条拼接听写上对比了说话期间反复 prefill（Prefill 0）与提前生成两类策略：
 
 | 策略 | 停止后等待：30 s / 5 min / 40 min（s） | 评分：30 s / 5 min / 40 min | 5 min 停止后待写 token |
 |---|---:|---:|---:|
@@ -231,7 +250,7 @@ Can you send the weekly report to Anna before 5? I really need it before 5.
 
 实验分支上的自定义 Metal/NAX kernel 在 392 条 CI 与 32 条拼接音频上使 M5 Pro 在开启 NAX 时整体提速 1.47×（0.6B）/ 1.31×（1.7B），关闭 NAX 时提速 1.21× / 1.16×。这轮硬件剖析归纳出三条实测结论：
 
-- **Decode 的带宽上限与 dispatch 下限。** 推理速度受三类瓶颈制约：decode 属于 memory-bound，prefill 属于 compute-bound，小模型在大 GPU 上主要受限于依赖 dispatch 开销。6-bit 1.7B 每步读取 1.40 GB 权重，原版 MLX 的 QMV（量化 GEMV）已利用 M4 实测带宽（98.2 GB/s）的约 90%，手写对齐解包与 K 维切分将其推至约 93 GB/s，decode 阶段仅提速 4.1–5.5%。在 GPU 规模更大的 M5 Max 上，0.6B 每步实测耗时 1.076 ms，仅达到带宽理论上限（0.612 ms）的 57%；移除调度 barrier 后回升至 0.68 ms（90%），差出的 0.43 ms 来自每步约 148 处依赖（每处约 3 µs）。由于 Metal 缺乏类似 CUDA PDL 的相邻算子重叠启动接口，通过算子融合直接削减 dispatch 次数收益最大——将 q/k RMSNorm、RoPE、cache 写入与 attention 融合为单个 decode attention kernel 后，M5 Pro 上 0.6B 的 decode 提速 18.6%（1.7B 为 6.6%）。
+- **Decode 的带宽上限与 dispatch 下限。** 推理速度受三类瓶颈制约：decode 属于 memory-bound，prefill 属于 compute-bound，小模型在大 GPU 上主要受限于 GPU dispatch 的串行依赖开销。6-bit 1.7B 每步读取 1.40 GB 权重，原版 MLX 的 QMV（量化 GEMV）已利用 M4 实测带宽（98.2 GB/s）的约 90%，手写对齐解包与 K 维切分将其推至约 93 GB/s，decode 阶段仅提速 4.1–5.5%。在 GPU 规模更大的 M5 Max 上，0.6B 每步实测耗时 1.076 ms，仅达到带宽理论上限（0.612 ms）的 57%；移除调度 barrier 后回升至 0.68 ms（90%），差出的 0.43 ms 来自每步约 148 处串行依赖的 dispatch（每处约 3 µs）。由于 Metal 缺乏类似 CUDA PDL 的相邻算子重叠启动接口，通过算子融合直接削减 dispatch 次数收益最大——将 q/k RMSNorm、RoPE、cache 写入与 attention 融合为单个 decode attention kernel 后，M5 Pro 上 0.6B 的 decode 提速 18.6%（1.7B 为 6.6%）。
 - **M5 NAX 重塑了 encoder 与 prefill 瓶颈。** macOS 26.2 上 M5 内置的 Neural Accelerator（NAX）经 TensorOps API 使矩阵乘法提速约四倍，卷积随之上升为 encoder 耗时的 59–66%。基于 `matmul2d` 的双缓冲 implicit GEMM（`conv_gelu_nax`，融合 bias 与 GELU）达到 NAX 峰值的 88%，较 MLX 原生卷积提速 3.9×，将 0.6B / 1.7B 的 encoder 耗时从 21.3 / 23.6 ms 降至 12.8 / 15.2 ms；单通道 conv1 的非 NAX 手写 kernel 将 29 s 音频从 2.23 ms 降至 0.63 ms。Prefill 阶段，移植上游 staged NAX tile（`nax_qmm` 与 `nax_qmm_gated`）绕开 MLX 误派非 NAX 路径的问题后，M5 Pro 的 prefill 耗时从 24.3 / 56.5 ms 降至 15.1 / 38.8 ms。
 - **固定模板前缀猜测。** 自动语言检测的输出几乎总以 `language <语言名> <asr_text>` 开头。在 prefill 与首步 forward 中直接猜测这两个模板 token 并校验贪心一致（猜错即回退 cache），可将开头三步 decode 合并为一步，在 1.7B 上节省 34.1 ms（9.0%，约两步 decode），与整套手写算子的端到端收益相当。
 
@@ -239,7 +258,7 @@ Can you send the weekly report to Anna before 5? I really need it before 5.
 
 ### 润色协议与 Prompt Cache 分页
 
-Voxt 的默认润色请求由 system prompt 与 `<input>`/`</input>` 之间的转录稿构成，应用仅提取回复中 `<output>` 与 `</output>` 之间的正文。在 DeepSeek V4.1 Flash 上扫描 56 种 prompt 长度（981–2,845 token）后，我们测得含 $`p`$ 个 token 的请求实际缓存 $`256\lfloor (p-128)/256 \rfloor`$ 个：说话期间新增不足 256 个 token 时无法跨越 cache 页边界；即便命中，Voxt 发送的约 1.1k token 片段也仅节省 0–12 ms（直至 32k token 才节省约 730 ms，而此时 decode 本身早已耗时数十秒）。
+Voxt 的默认润色请求由 system prompt 与 `<input>`/`</input>` 之间的转录稿构成，应用仅提取回复中 `<output>` 与 `</output>` 之间的正文。在 DeepSeek V4.1 Flash 上扫描 56 种 prompt 长度（981–2,845 token）后，我们测得含 $p$ 个 token 的请求实际缓存 $256\lfloor (p-128)/256 \rfloor$ 个：说话期间新增不足 256 个 token 时无法跨越 cache 页边界；即便命中，Voxt 发送的约 1.1k token 片段也仅节省 0–12 ms（直至 32k token 才节省约 730 ms，而此时 decode 本身早已耗时数十秒）。
 
 ### 代码、模型与 PR 索引
 
