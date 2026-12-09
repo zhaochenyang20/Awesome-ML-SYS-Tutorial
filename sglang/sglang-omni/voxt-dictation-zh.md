@@ -217,6 +217,7 @@ Can you send the weekly report to Anna before 5? I really need it before 5.
 | *Voxt，API 润色模型* | | | | | |
 | DeepSeek V4.1 Flash（关 reasoning） | 0.32 | 0.54 | 78.16 | 78.10 | 78.23 |
 | Claude Haiku 5.5 | 0.77 | 1.44 | 79.13 | 80.61 | 77.43 |
+| MiniMax M4（reasoning low） | 2.76 | 6.61 | 86.95 | 87.77 | 86.02 |
 | *其他产品* | | | | | |
 | VoiceInk + Qwen3-4B | 1.98 | 2.92 | 57.87 | 49.73 | 67.11 |
 | Wispr Flow | 0.69 | 1.08 | 77.06 | 74.96 | 79.44 |
