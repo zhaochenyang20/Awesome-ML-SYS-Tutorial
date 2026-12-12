@@ -244,7 +244,7 @@ On long meetings the verify pass never becomes compute-bound, however many meeti
 
 The gain rises by smaller steps (+0.31, +0.15, +0.16) and levels off at about 3.9x from 8 meetings; it never turns down toward 1x. Both sides keep growing up to 16 meetings, then level off: without the draft from 99 to 132 audio seconds per second, with it from 367 to 509, because each cache read now yields about 4 accepted tokens. Past 16, extra meetings only wait: the 95th-percentile request time doubles from 86 s at 16 meetings to 168 s at 32, and from 20 meetings the server runs out of cache and sends requests back to the queue (57–59 times across 20–32 meetings with the draft, 44 without, whose cache is 9% larger). The dip at 20 on both sides comes from 40 requests splitting into exactly two waves; the gain does not dip.
 
-MOSS-TD on short clips (the 800 clips of movies800times, about 360 tokens of context each) follows the short-input shape without reaching a loss: 1.67x at 8 requests, 1.44x at 16, then 1.3–1.4x from 32 to 512, and 1.25x with all 800 clips in flight. Its decoder is too small for the verify pass to become compute-bound (What a Round Costs).
+MOSS-TD on short clips (the 800 clips of movies800times, about 360 tokens of context each) follows the short-input shape without reaching a loss: about 1.7x at one request, 1.4–1.5x at 8 and 16, then 1.3–1.4x from 32 to 512, and 1.25x with all 800 clips in flight. Its decoder is too small for the verify pass to become compute-bound (What a Round Costs).
 
 Counted by how many meetings were decoding together, the December 3 run on 20 meetings rose from 3.8x alone to 4.1x at 5–8, 4.3x at 9–16 and 4.45x at 17–20.
 
@@ -295,7 +295,7 @@ Appendix A.6 works through these two charts as numbers, from the bytes each step
   | Its share of the weight multiplies (8 tokens × 1.19 GFLOP) | (shared 1.2 GB) | 9.5 GFLOP | 2.2 |
   | **Total** | | | **about 18** |
 
-  An H200 becomes compute-bound at about 206 operations per byte (989 TFLOPS over 4.8 TB/s). Each added meeting brings its own bytes and its own arithmetic in the same ratio, so the pass stays about 11 times short of that point at 20 meetings or at 2,000. Only the shared weights raise the ratio with the batch, and on meetings they are 1.2 GB against 4.2 GB of cache per meeting. Per request, once the shared weights are spread over enough requests to ignore, the ratio is 16 + 9.5 GFLOP / (112 KB × context length), which reaches 206 only below about 440 tokens of context. That takes nearly empty contexts and a decoder whose weights outweigh its cache. Qwen3-ASR has both (about 90 tokens per clip on a 3.4 GB decoder), and its verify pass starts to cost real compute past 32 requests. MOSS-TD's short clips do not: at about 360 tokens of context per request, the same calculation puts the crossover past about 150 requests even at peak rate. Measured on one H200 with the 800 movies800 clips, the gain falls from 1.67x at 8 requests to 1.3–1.4x from 32 to 512 and is still 1.25x with all 800 clips in flight at once. On MOSS-TD's small decoder, the KV cache stays in charge even on short clips.
+  An H200 becomes compute-bound at about 206 operations per byte (989 TFLOPS over 4.8 TB/s). Each added meeting brings its own bytes and its own arithmetic in the same ratio, so the pass stays about 11 times short of that point at 20 meetings or at 2,000. Only the shared weights raise the ratio with the batch, and on meetings they are 1.2 GB against 4.2 GB of cache per meeting. Per request, once the shared weights are spread over enough requests to ignore, the ratio is 16 + 9.5 GFLOP / (112 KB × context length), which reaches 206 only below about 440 tokens of context. That takes nearly empty contexts and a decoder whose weights outweigh its cache. Qwen3-ASR has both (about 90 tokens per clip on a 3.4 GB decoder), and its verify pass starts to cost real compute past 32 requests. MOSS-TD's short clips do not: at about 360 tokens of context per request, the same calculation puts the crossover past about 150 requests even at peak rate. Measured on one H200 with the 800 movies800 clips, the gain falls from about 1.7x at one request to 1.3–1.4x from 32 to 512 and is still 1.25x with all 800 clips in flight at once. On MOSS-TD's small decoder, the KV cache stays in charge even on short clips.
 
 **MoE targets hold up better (likely, not profiled).** With one request, verifying a block of tokens activates more experts than one token does, so verifying is not free even at one request. Under load, the baseline is already reading most experts. That would explain why Qwen3-Omni's transcription gain stays flat under load and its chat gain rises from 1.12x to 1.54x.
 
@@ -417,7 +417,7 @@ Worked example: 4 drafted frames per round, each passing 54% of the time.
 | 2nd | the 1st and 2nd pass | 0.54 × 0.54 = 0.29 |
 | 3rd | the first three pass | 0.16 |
 | 4th | all four pass | 0.09 |
-| Total | drafted frames kept per round | 1.07 |
+| Total | drafted frames kept per round | 1.07 (from the unrounded rows; the rounded ones add to 1.08) |
 
 With the frame the target always makes, that is about 2.07 frames per round. The chain is why the rate per frame must be high before a round gains much: at 5.5% per frame the sum barely moves past 1.
 
@@ -509,7 +509,7 @@ The round-cost and memory-read charts in [What a Round Costs](#what-a-round-cost
 | 6. Round in plain steps = row 5 ÷ row 3 | 3.07 ÷ 1.52 = **2.02** → 5.51 ÷ 1.76 = **3.13** | 4.04 ÷ 2.06 = **1.96** → 20.74 ÷ 16.31 = **1.27** |
 | 7. Tokens per round | **4.47 → 4.48** | **5.14 → 5.23** |
 | 8. Decoding speedup = row 7 ÷ row 6 | 4.47 ÷ 2.02 = **2.2x** → 4.48 ÷ 3.13 = **1.4x** | 5.14 ÷ 1.96 = **2.6x** → 5.23 ÷ 1.27 = **4.1x** |
-| 9. End to end: time left = share not decoding + decoding share ÷ row 8 (shares without the draft, Question 4) | c=1: 30% + 70% ÷ 2.2 = 62% → **1.6x** (measured 1.67x); c=16: 62% (the non-decoding share) + 38% ÷ 1.4 = 89% → **1.1x** (measured 1.14x) | c=1: 7% + 93% ÷ 2.6 = 43% → **2.3x** (measured 2.39x); c=16: 2% + 98% ÷ 4.1 = 26% → **3.8x** (measured 3.52x, partly because the batch thins out as meetings finish and later rounds gain less) |
+| 9. End to end: time left = share not decoding + decoding share ÷ row 8 (shares without the draft, Question 4) | c=1: 30% + 70% ÷ 2.2 = 62% → **1.6x** (measured 1.67x); c=16: 62% (the non-decoding share) + 38% ÷ 1.4 = 89% → **1.1x** (measured 1.14x) | c=1: 7% + 93% ÷ 2.6 = 43% → **2.3x** (measured 2.39x); c=16: 2% + 98% ÷ 4.1 = 26% → **3.8x** (measured 3.52x in the November run, whose 16 meetings all start together, so the batch thins out as they finish; the December 3 run keeps 16 slots full with 40 requests and measures 3.85x) |
 | Hence | More clips add work the draft cannot save, so the gain falls | More meetings add reading the draft does save, so the gain rises |
 
 ### A.7 Glossary
