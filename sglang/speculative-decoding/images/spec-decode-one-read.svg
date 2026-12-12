@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" role="img" aria-label="Four plain decode steps take 6.1 ms for 4 tokens; one draft round takes 3.1 ms and keeps 4.5 tokens on average">
+  <rect width="800" height="306" fill="#F8FAFC"/>
+  <text x="24.0" y="30.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0F172A" text-anchor="start">Four plain steps against one draft round</text>
+  <text x="24.0" y="50.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">Qwen3-ASR-1.7B, one request, median times on one H200</text>
+  <line x1="200.0" y1="76.0" x2="200.0" y2="232.0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="200.0" y="250.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">0 ms</text>
+  <line x1="271.4" y1="76.0" x2="271.4" y2="232.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="271.4" y="250.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">1 ms</text>
+  <line x1="342.9" y1="76.0" x2="342.9" y2="232.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="342.9" y="250.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">2 ms</text>
+  <line x1="414.3" y1="76.0" x2="414.3" y2="232.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="414.3" y="250.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">3 ms</text>
+  <line x1="485.7" y1="76.0" x2="485.7" y2="232.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="485.7" y="250.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">4 ms</text>
+  <line x1="557.1" y1="76.0" x2="557.1" y2="232.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="557.1" y="250.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">5 ms</text>
+  <line x1="628.6" y1="76.0" x2="628.6" y2="232.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="628.6" y="250.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">6 ms</text>
+  <line x1="700.0" y1="76.0" x2="700.0" y2="232.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="700.0" y="250.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="middle">7 ms</text>
+  <text x="186.0" y="108.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="end">Without a draft</text>
+  <text x="186.0" y="124.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">1 token per step</text>
+  <rect x="201.0" y="94.0" width="106.6" height="22.0" rx="3" fill="#94A3B8"/>
+  <rect x="309.6" y="94.0" width="106.6" height="22.0" rx="3" fill="#94A3B8"/>
+  <rect x="418.1" y="94.0" width="106.6" height="22.0" rx="3" fill="#94A3B8"/>
+  <rect x="526.7" y="94.0" width="106.6" height="22.0" rx="3" fill="#94A3B8"/>
+  <text x="644.3" y="109.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">4 tokens, 6.1 ms</text>
+  <text x="186.0" y="176.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="end">With a draft</text>
+  <text x="186.0" y="192.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="end">4.5 tokens per round</text>
+  <rect x="201.0" y="162.0" width="38.0" height="22.0" rx="3" fill="#9DB6EF"/>
+  <rect x="241.0" y="162.0" width="145.9" height="22.0" rx="3" fill="#2B52D6"/>
+  <rect x="388.9" y="162.0" width="29.4" height="22.0" rx="3" fill="#D9731A"/>
+  <text x="429.3" y="177.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">4.5 tokens, 3.1 ms</text>
+  <rect x="24.0" y="264.0" width="14.0" height="12.0" rx="3" fill="#94A3B8"/>
+  <text x="44.0" y="274.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">plain step: reads all 3.4 GB of decoder weights for 1 token</text>
+  <rect x="404.0" y="264.0" width="14.0" height="12.0" rx="3" fill="#2B52D6"/>
+  <text x="424.0" y="274.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">verify: one target pass over the draft&#x27;s 8 guesses</text>
+  <rect x="24.0" y="284.0" width="14.0" height="12.0" rx="3" fill="#9DB6EF"/>
+  <text x="44.0" y="294.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">draft pass</text>
+  <rect x="404.0" y="284.0" width="14.0" height="12.0" rx="3" fill="#D9731A"/>
+  <text x="424.0" y="294.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">rest of the round: host work, cache writes</text>
+</svg>

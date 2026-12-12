@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 362" role="img" aria-label="Every trained lossless draft stays at 1.01 to 1.09 frames per round, below the 1.5 break-even">
+  <rect width="800" height="362" fill="#F8FAFC"/>
+  <text x="24.0" y="30.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0F172A" text-anchor="start">Frames per round with 4 drafted frames, five multi-codebook TTS models</text>
+  <text x="24.0" y="50.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">Offline simulation on each model&#x27;s evaluation prompts; 5 is the most a round can keep, 1 is no gain</text>
+  <circle cx="30.0" cy="76.0" r="5" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <text x="42.0" y="80.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">copy the last state</text>
+  <circle cx="180.0" cy="76.0" r="5.5" fill="#2B52D6"/>
+  <text x="192.0" y="80.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">best trained draft, lossless</text>
+  <circle cx="378.0" cy="76.0" r="5" fill="#D9731A"/>
+  <text x="390.0" y="80.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">relaxed acceptance, changes the audio</text>
+  <path d="M624.0 70.0L630.0 76.0L624.0 82.0L618.0 76.0Z" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="636.0" y="80.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">perfect draft</text>
+  <line x1="210.0" y1="94.0" x2="210.0" y2="314.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="210.0" y="330.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">1</text>
+  <line x1="347.5" y1="94.0" x2="347.5" y2="314.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="347.5" y="330.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">2</text>
+  <line x1="485.0" y1="94.0" x2="485.0" y2="314.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="485.0" y="330.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">3</text>
+  <line x1="622.5" y1="94.0" x2="622.5" y2="314.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="622.5" y="330.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">4</text>
+  <line x1="760.0" y1="94.0" x2="760.0" y2="314.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="760.0" y="330.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">5</text>
+  <text x="485.0" y="348.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">Frames per round</text>
+  <line x1="278.8" y1="94.0" x2="278.8" y2="314.0" stroke="#64748B" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="284.8" y="105.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">break-even, about 1.5</text>
+  <text x="24.0" y="114.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="start">Zonos3-Mini</text>
+  <text x="24.0" y="130.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="start">10 codes per frame</text>
+  <circle cx="291.1" cy="118.0" r="5" fill="#D9731A"/>
+  <circle cx="212.1" cy="118.0" r="5" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <circle cx="222.8" cy="118.0" r="5.5" fill="#2B52D6"/>
+  <text x="705.0" y="122.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle" font-style="italic">perfect draft not run</text>
+  <text x="198.0" y="122.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="end">1.09</text>
+  <text x="24.0" y="160.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="start">Qwen3-TTS</text>
+  <text x="24.0" y="176.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="start">16 codes</text>
+  <circle cx="245.8" cy="164.0" r="5" fill="#D9731A"/>
+  <circle cx="210.8" cy="164.0" r="5" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <circle cx="211.8" cy="164.0" r="5.5" fill="#2B52D6"/>
+  <path d="M751.8 158.0L757.8 164.0L751.8 170.0L745.8 164.0Z" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="198.0" y="168.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="end">1.01</text>
+  <text x="24.0" y="206.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="start">MOSS-TTS-Local</text>
+  <text x="24.0" y="222.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="start">12 codes + stop</text>
+  <circle cx="229.2" cy="210.0" r="5" fill="#D9731A"/>
+  <circle cx="212.1" cy="210.0" r="5" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <circle cx="211.4" cy="210.0" r="5.5" fill="#2B52D6"/>
+  <path d="M751.8 204.0L757.8 210.0L751.8 216.0L745.8 210.0Z" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="198.0" y="214.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="end">1.01</text>
+  <text x="24.0" y="252.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="start">MOSS-TTS (delay)</text>
+  <text x="24.0" y="268.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="start">32 codes + text</text>
+  <circle cx="214.1" cy="256.0" r="5" fill="#D9731A"/>
+  <circle cx="211.1" cy="256.0" r="5" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <circle cx="212.3" cy="256.0" r="5.5" fill="#2B52D6"/>
+  <path d="M754.5 250.0L760.5 256.0L754.5 262.0L748.5 256.0Z" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="198.0" y="260.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="end">1.02</text>
+  <text x="24.0" y="298.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#0F172A" text-anchor="start">Fish S2 Pro</text>
+  <text x="24.0" y="314.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#64748B" text-anchor="start">10 codes</text>
+  <circle cx="210.8" cy="302.0" r="5" fill="#D9731A"/>
+  <circle cx="210.3" cy="302.0" r="5" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <circle cx="210.7" cy="302.0" r="5.5" fill="#2B52D6"/>
+  <path d="M754.5 296.0L760.5 302.0L754.5 308.0L748.5 302.0Z" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="198.0" y="306.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="end">1.00</text>
+</svg>

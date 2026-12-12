@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 406" role="img" aria-label="Offline accept length by language for each ASR draft">
+  <rect width="800" height="406" fill="#F8FAFC"/>
+  <text x="24.0" y="30.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0F172A" text-anchor="start">Offline accept length by language for each ASR draft</text>
+  <text x="24.0" y="50.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">Held-out audio; at most 8 per round (Ming-3: 16); the Whisper DFlash draft was not served</text>
+  <circle cx="30.0" cy="74.0" r="5" fill="#2B52D6"/>
+  <text x="40.0" y="78.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">English</text>
+  <circle cx="150.0" cy="74.0" r="5" fill="#D9731A"/>
+  <text x="160.0" y="78.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">Chinese</text>
+  <circle cx="270.0" cy="74.0" r="5" fill="#0E9F86"/>
+  <text x="280.0" y="78.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">Japanese</text>
+  <circle cx="390.0" cy="74.0" r="5" fill="#94A3B8"/>
+  <text x="400.0" y="78.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">other languages</text>
+  <line x1="250.0" y1="102.0" x2="250.0" y2="358.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="250.0" y="372.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">2</text>
+  <line x1="323.3" y1="102.0" x2="323.3" y2="358.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="323.3" y="372.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">3</text>
+  <line x1="396.7" y1="102.0" x2="396.7" y2="358.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="396.7" y="372.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">4</text>
+  <line x1="470.0" y1="102.0" x2="470.0" y2="358.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="470.0" y="372.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">5</text>
+  <line x1="543.3" y1="102.0" x2="543.3" y2="358.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="543.3" y="372.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">6</text>
+  <line x1="616.7" y1="102.0" x2="616.7" y2="358.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="616.7" y="372.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">7</text>
+  <line x1="690.0" y1="102.0" x2="690.0" y2="358.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="690.0" y="372.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">8</text>
+  <text x="470.0" y="394.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">Accepted tokens per round</text>
+  <text x="710.0" y="96.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">Overall</text>
+  <text x="236.0" y="122.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">Ming-3.0-audio-flash</text>
+  <line x1="521.3" y1="118.0" x2="673.9" y2="118.0" stroke="#94A3B8" stroke-width="2" stroke-opacity="0.5"/>
+  <circle cx="673.9" cy="118.0" r="5.5" fill="#2B52D6"/>
+  <circle cx="521.3" cy="118.0" r="5.5" fill="#D9731A"/>
+  <text x="710.0" y="122.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">7.10</text>
+  <text x="236.0" y="154.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">Qwen3-ASR-1.7B</text>
+  <line x1="440.7" y1="150.0" x2="549.9" y2="150.0" stroke="#94A3B8" stroke-width="2" stroke-opacity="0.5"/>
+  <circle cx="549.9" cy="150.0" r="5.5" fill="#2B52D6"/>
+  <circle cx="514.7" cy="150.0" r="5.5" fill="#D9731A"/>
+  <circle cx="440.7" cy="150.0" r="5.5" fill="#0E9F86"/>
+  <text x="710.0" y="154.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">5.43</text>
+  <text x="236.0" y="186.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">Qwen3-ASR-0.6B</text>
+  <line x1="420.9" y1="182.0" x2="539.7" y2="182.0" stroke="#94A3B8" stroke-width="2" stroke-opacity="0.5"/>
+  <circle cx="539.7" cy="182.0" r="5.5" fill="#2B52D6"/>
+  <circle cx="491.3" cy="182.0" r="5.5" fill="#D9731A"/>
+  <circle cx="420.9" cy="182.0" r="5.5" fill="#0E9F86"/>
+  <text x="710.0" y="186.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">5.19</text>
+  <text x="236.0" y="218.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">MOSS-Transcribe-Diarize</text>
+  <line x1="443.6" y1="214.0" x2="508.1" y2="214.0" stroke="#94A3B8" stroke-width="2" stroke-opacity="0.5"/>
+  <circle cx="490.5" cy="214.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="460.5" cy="214.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="467.8" cy="214.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="479.5" cy="214.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="443.6" cy="214.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="499.3" cy="214.0" r="5.5" fill="#2B52D6"/>
+  <circle cx="508.1" cy="214.0" r="5.5" fill="#D9731A"/>
+  <circle cx="463.4" cy="214.0" r="5.5" fill="#0E9F86"/>
+  <text x="710.0" y="218.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">4.99</text>
+  <text x="236.0" y="250.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">Whisper large-v3, distil draft</text>
+  <line x1="483.9" y1="246.0" x2="519.1" y2="246.0" stroke="#94A3B8" stroke-width="2" stroke-opacity="0.5"/>
+  <circle cx="483.9" cy="246.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="506.7" cy="246.0" r="5.5" fill="#2B52D6"/>
+  <circle cx="519.1" cy="246.0" r="5.5" fill="#D9731A"/>
+  <circle cx="514.7" cy="246.0" r="5.5" fill="#0E9F86"/>
+  <text x="710.0" y="250.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">5.53</text>
+  <text x="236.0" y="282.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">Fun-ASR-Nano</text>
+  <line x1="420.1" y1="278.0" x2="458.3" y2="278.0" stroke="#94A3B8" stroke-width="2" stroke-opacity="0.5"/>
+  <circle cx="458.3" cy="278.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="445.1" cy="278.0" r="5.5" fill="#2B52D6"/>
+  <circle cx="452.4" cy="278.0" r="5.5" fill="#D9731A"/>
+  <circle cx="420.1" cy="278.0" r="5.5" fill="#0E9F86"/>
+  <text x="710.0" y="282.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">4.59</text>
+  <text x="236.0" y="314.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">ARK-ASR-3B</text>
+  <line x1="312.3" y1="310.0" x2="551.4" y2="310.0" stroke="#94A3B8" stroke-width="2" stroke-opacity="0.5"/>
+  <circle cx="373.9" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="357.8" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="369.5" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="399.6" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="393.7" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="323.3" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="337.3" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="384.2" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="323.3" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="357.8" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="382.0" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="358.5" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="364.4" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="337.3" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="365.1" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="312.3" cy="310.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="551.4" cy="310.0" r="5.5" fill="#2B52D6"/>
+  <circle cx="483.2" cy="310.0" r="5.5" fill="#D9731A"/>
+  <circle cx="375.4" cy="310.0" r="5.5" fill="#0E9F86"/>
+  <text x="710.0" y="314.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">3.78</text>
+  <text x="236.0" y="346.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">Whisper large-v3, DFlash</text>
+  <line x1="320.4" y1="342.0" x2="368.8" y2="342.0" stroke="#94A3B8" stroke-width="2" stroke-opacity="0.5"/>
+  <circle cx="320.4" cy="342.0" r="4.5" fill="#94A3B8"/>
+  <circle cx="334.3" cy="342.0" r="5.5" fill="#2B52D6"/>
+  <circle cx="356.3" cy="342.0" r="5.5" fill="#D9731A"/>
+  <circle cx="368.8" cy="342.0" r="5.5" fill="#0E9F86"/>
+  <text x="710.0" y="346.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">3.33</text>
+</svg>
