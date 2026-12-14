@@ -277,3 +277,18 @@ Voxt 的默认润色请求由 system prompt 与 `<input>`/`</input>` 之间的�
 | [#4618](https://github.com/sgl-project/sglang-omni/pull/4618) | 投机润色：在 0.5 秒停顿处提前生成，停止时复用、patch 或重新请求 |
 | [#4674](https://github.com/sgl-project/sglang-omni/pull/4674) | 润色 prompt 针对四类错例补全精准规则 |
 | [#4950](https://github.com/sgl-project/sglang-omni/pull/4950) | 长听写从 45 秒起切换为单对话多轮增量润色 |
+
+## 引用
+
+如果你在研究中使用了 SGLang-Omni，请引用我们的[技术概述](https://www.sglang.io/blog/spg-topology)。
+
+```bibtex
+@misc{sglangomni2026,
+  title        = {{SGLang Omni}: High-Performance Multi-Stage Pipeline Framework for Omni Models},
+  author       = {{SGLang-Omni Team}},
+  year         = {2026},
+  month        = oct,
+  howpublished = {\url{https://www.sglang.io/blog/spg-topology}},
+  note         = {Code: \url{https://github.com/sgl-project/sglang-omni}}
+}
+```

@@ -276,3 +276,18 @@ Default revision requests pair the system prompt with the transcript wrapped in 
 | [#4618](https://github.com/sgl-project/sglang-omni/pull/4618) | Speculative revision: generate at 0.5 s pauses, reuse, patch, or re-request at stop |
 | [#4674](https://github.com/sgl-project/sglang-omni/pull/4674) | Targeted revision prompt rules for fillers, repetitions, self-corrections, and numbers |
 | [#4950](https://github.com/sgl-project/sglang-omni/pull/4950) | Multi-turn incremental revision in one conversation starting at 45 s |
+
+## Citation
+
+If you use SGLang-Omni in your research, please cite our [technical overview](https://www.sglang.io/blog/spg-topology).
+
+```bibtex
+@misc{sglangomni2026,
+  title        = {{SGLang Omni}: High-Performance Multi-Stage Pipeline Framework for Omni Models},
+  author       = {{SGLang-Omni Team}},
+  year         = {2026},
+  month        = oct,
+  howpublished = {\url{https://www.sglang.io/blog/spg-topology}},
+  note         = {Code: \url{https://github.com/sgl-project/sglang-omni}}
+}
+```

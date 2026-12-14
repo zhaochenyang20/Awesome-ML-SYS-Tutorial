@@ -253,3 +253,18 @@ sgl-omni serve --config examples/streaming_cascade/profiles/qwen3-asr-qwen3.8-27
 ### 致谢
 
 `tts_start` 路径在 [sgl-project/sglang-omni#4428](https://github.com/sgl-project/sglang-omni/pull/4428) 中合入。感谢所有为此做出贡献的人：Jingwen Gu、Yuhao Chen、Jiaxin Deng、Wenyao Gao、Jiadong Guo、Jeffero Qu、Junnan Li、Qun Lou、Jiaxian Luo、Jinyan Su、Xuesong Ye、Wilson Zheng、Chenyang Zhao。
+
+## 引用
+
+如果你在研究中使用了 SGLang-Omni，请引用我们的[技术概述](https://www.sglang.io/blog/spg-topology)。
+
+```bibtex
+@misc{sglangomni2026,
+  title        = {{SGLang Omni}: High-Performance Multi-Stage Pipeline Framework for Omni Models},
+  author       = {{SGLang-Omni Team}},
+  year         = {2026},
+  month        = oct,
+  howpublished = {\url{https://www.sglang.io/blog/spg-topology}},
+  note         = {Code: \url{https://github.com/sgl-project/sglang-omni}}
+}
+```

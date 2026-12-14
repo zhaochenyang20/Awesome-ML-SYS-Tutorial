@@ -1,4 +1,4 @@
-# SGLang Omni: Serving Multi-Stage Omni Models with Heterogeneous Stage Scheduling
+# SGLang Omni: High-Performance Multi-Stage Pipeline Framework for Omni Models
 
 **TL;DR**
 
@@ -367,3 +367,18 @@ Moss AI Team: Yang Gao, Chaoye Fei, Yitian Gong, Chen Yang, Yiyang Zhang, Xipeng
 Boson AI Team: Huapeng Zhou, Silin Men, Ke Bai, Dongming Shen, Mu Li, Alex Smola
 
 FishAudio Team: Shidong Li, Xuehao Yang, Shijia Liao
+
+## Citation
+
+If you use SGLang-Omni in your research, please cite our [technical overview](https://www.sglang.io/blog/spg-topology).
+
+```bibtex
+@misc{sglangomni2026,
+  title        = {{SGLang Omni}: High-Performance Multi-Stage Pipeline Framework for Omni Models},
+  author       = {{SGLang-Omni Team}},
+  year         = {2026},
+  month        = oct,
+  howpublished = {\url{https://www.sglang.io/blog/spg-topology}},
+  note         = {Code: \url{https://github.com/sgl-project/sglang-omni}}
+}
+```
