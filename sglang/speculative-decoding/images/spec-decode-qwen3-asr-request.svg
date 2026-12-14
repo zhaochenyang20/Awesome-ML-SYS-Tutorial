@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" role="img" aria-label="Qwen3-ASR: the draft makes decoding 2.3 to 2.5 times faster, but at 16 requests the clip first waits about 60 ms">
+  <rect width="800" height="390" fill="#F8FAFC"/>
+  <text x="24.0" y="30.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0F172A" text-anchor="start">One Qwen3-ASR clip, from send to last word</text>
+  <text x="24.0" y="50.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">The same clip on both servers; 0 ms is when the client sends it; one H200</text>
+  <rect x="24.0" y="69.0" width="14.0" height="5.0" rx="1" fill="#0E9F86"/>
+  <text x="44.0" y="76.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">audio encoder</text>
+  <rect x="141.2" y="66.0" width="14.0" height="12.0" rx="2" fill="#D9731A"/>
+  <text x="161.2" y="76.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">prefill</text>
+  <rect x="220.0" y="66.0" width="14.0" height="12.0" rx="2" fill="#2B52D6"/>
+  <text x="240.0" y="76.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">target pass</text>
+  <rect x="324.4" y="66.0" width="14.0" height="12.0" rx="2" fill="#9DB6EF"/>
+  <text x="344.4" y="76.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">draft pass</text>
+  <rect x="422.4" y="66.0" width="14.0" height="12.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="1"/>
+  <text x="442.4" y="76.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">pass for other requests only</text>
+  <path d="M 24.0 90.0 l 8 0 l -4 7 z" fill="#0F172A"/>
+  <text x="38.0" y="97.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">first text</text>
+  <line x1="112.0" y1="88.0" x2="112.0" y2="100.0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="118.0" y="97.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">done</text>
+  <text x="24.0" y="124.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">One request at a time</text>
+  <line x1="130.0" y1="134.0" x2="130.0" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="130.0" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">0 ms</text>
+  <line x1="224.0" y1="134.0" x2="224.0" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="224.0" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">10 ms</text>
+  <line x1="318.0" y1="134.0" x2="318.0" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="318.0" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">20 ms</text>
+  <line x1="412.0" y1="134.0" x2="412.0" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="412.0" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">30 ms</text>
+  <line x1="506.0" y1="134.0" x2="506.0" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="506.0" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">40 ms</text>
+  <line x1="600.0" y1="134.0" x2="600.0" y2="214.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="600.0" y="230.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">50 ms</text>
+  <text x="118.0" y="155.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">Without draft</text>
+  <line x1="130.0" y1="151.0" x2="524.4" y2="151.0" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.5"/>
+  <rect x="130.0" y="142.0" width="7.0" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="182.5" y="163.0" width="23.9" height="5.0" rx="1" fill="#0E9F86"/>
+  <rect x="218.2" y="142.0" width="32.6" height="18.0" rx="2" fill="#D9731A"/>
+  <rect x="251.8" y="142.0" width="14.8" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="267.6" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="283.2" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="298.8" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="314.4" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="330.0" y="142.0" width="14.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="345.7" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="361.4" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="377.0" y="142.0" width="14.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="392.6" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="408.3" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="423.9" y="142.0" width="14.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="439.5" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="455.2" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="470.8" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="486.4" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="502.0" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="517.6" y="142.0" width="14.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <path d="M 258.2 134.0 l 8 0 l -4 7 z" fill="#0F172A"/>
+  <line x1="524.4" y1="139.0" x2="524.4" y2="163.0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="614.0" y="151.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">done at 42 ms</text>
+  <text x="614.0" y="165.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">18 tokens in 18 steps</text>
+  <text x="118.0" y="193.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">With draft</text>
+  <line x1="130.0" y1="189.0" x2="370.6" y2="189.0" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.5"/>
+  <rect x="179.7" y="201.0" width="24.4" height="5.0" rx="1" fill="#0E9F86"/>
+  <rect x="218.4" y="180.0" width="34.7" height="18.0" rx="2" fill="#D9731A"/>
+  <rect x="254.6" y="180.0" width="3.3" height="18.0" rx="2" fill="#9DB6EF"/>
+  <rect x="262.3" y="180.0" width="19.1" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="283.3" y="180.0" width="6.5" height="18.0" rx="2" fill="#9DB6EF"/>
+  <rect x="294.7" y="180.0" width="19.1" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="315.2" y="180.0" width="4.2" height="18.0" rx="2" fill="#9DB6EF"/>
+  <rect x="323.7" y="180.0" width="19.1" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="344.2" y="180.0" width="3.8" height="18.0" rx="2" fill="#9DB6EF"/>
+  <rect x="352.6" y="180.0" width="19.3" height="18.0" rx="2" fill="#2B52D6"/>
+  <path d="M 279.2 172.0 l 8 0 l -4 7 z" fill="#0F172A"/>
+  <line x1="370.6" y1="177.0" x2="370.6" y2="201.0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="614.0" y="189.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">done at 25.6 ms</text>
+  <text x="614.0" y="203.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">19 tokens in 4 rounds</text>
+  <text x="24.0" y="264.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start">16 requests at once</text>
+  <line x1="130.0" y1="274.0" x2="130.0" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="130.0" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">0 ms</text>
+  <line x1="208.3" y1="274.0" x2="208.3" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="208.3" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">20 ms</text>
+  <line x1="286.7" y1="274.0" x2="286.7" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="286.7" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">40 ms</text>
+  <line x1="365.0" y1="274.0" x2="365.0" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="365.0" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">60 ms</text>
+  <line x1="443.3" y1="274.0" x2="443.3" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="443.3" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">80 ms</text>
+  <line x1="521.7" y1="274.0" x2="521.7" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="521.7" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">100 ms</text>
+  <line x1="600.0" y1="274.0" x2="600.0" y2="354.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="600.0" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">120 ms</text>
+  <text x="118.0" y="295.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">Without draft</text>
+  <line x1="130.0" y1="291.0" x2="586.5" y2="291.0" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.5"/>
+  <rect x="130.0" y="282.0" width="3.6" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="142.1" y="303.0" width="19.6" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="166.5" y="303.0" width="19.5" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="177.1" y="282.0" width="33.9" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="186.9" y="303.0" width="37.0" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="211.9" y="282.0" width="7.1" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="224.8" y="303.0" width="33.3" height="5.0" rx="1" fill="#0E9F86"/>
+  <rect x="226.1" y="282.0" width="11.9" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="238.8" y="282.0" width="10.0" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="249.7" y="282.0" width="7.7" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="258.7" y="282.0" width="9.5" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="260.7" y="303.0" width="35.6" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="268.9" y="282.0" width="9.3" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="279.2" y="282.0" width="8.6" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="288.5" y="282.0" width="6.6" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="299.2" y="282.0" width="7.7" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="307.7" y="282.0" width="6.5" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="315.0" y="282.0" width="6.6" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="322.3" y="282.0" width="6.6" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="329.7" y="282.0" width="6.5" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="337.1" y="282.0" width="6.5" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="344.6" y="282.0" width="6.5" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="352.0" y="282.0" width="7.2" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="368.3" y="303.0" width="18.2" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="381.7" y="282.0" width="32.0" height="18.0" rx="2" fill="#D9731A"/>
+  <rect x="387.3" y="303.0" width="35.0" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="414.6" y="282.0" width="6.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="423.2" y="303.0" width="17.7" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="428.5" y="282.0" width="10.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="440.3" y="282.0" width="8.1" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="441.8" y="303.0" width="34.7" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="449.6" y="282.0" width="9.6" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="460.1" y="282.0" width="8.3" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="469.2" y="282.0" width="7.0" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="477.7" y="303.0" width="24.9" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="483.7" y="282.0" width="9.9" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="494.4" y="282.0" width="7.5" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="502.7" y="282.0" width="7.0" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="510.5" y="282.0" width="6.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="518.0" y="282.0" width="6.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="525.5" y="282.0" width="6.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="533.0" y="282.0" width="6.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="540.4" y="282.0" width="6.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="547.9" y="282.0" width="6.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="555.5" y="282.0" width="6.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="566.6" y="282.0" width="24.2" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <path d="M 422.6 274.0 l 8 0 l -4 7 z" fill="#0F172A"/>
+  <line x1="586.5" y1="279.0" x2="586.5" y2="303.0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="614.0" y="291.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">done at 116.5 ms</text>
+  <text x="614.0" y="305.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">16 tokens in 16 steps</text>
+  <text x="118.0" y="333.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="end">With draft</text>
+  <line x1="130.0" y1="329.0" x2="501.1" y2="329.0" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.5"/>
+  <rect x="131.6" y="341.0" width="24.6" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="133.4" y="320.0" width="3.4" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="142.8" y="320.0" width="11.4" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="195.2" y="341.0" width="25.6" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="199.3" y="320.0" width="31.5" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="221.6" y="341.0" width="22.4" height="5.0" rx="1" fill="#0E9F86"/>
+  <rect x="238.8" y="320.0" width="2.9" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="248.3" y="320.0" width="9.3" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="252.6" y="341.0" width="29.1" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="280.6" y="320.0" width="7.3" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="288.1" y="341.0" width="21.9" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="295.5" y="320.0" width="10.3" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="307.4" y="320.0" width="2.7" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="310.9" y="341.0" width="32.8" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="313.3" y="320.0" width="8.1" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="327.4" y="320.0" width="2.9" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="333.0" y="320.0" width="10.6" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="365.7" y="341.0" width="14.8" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="381.4" y="341.0" width="15.6" height="5.0" rx="1" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <rect x="393.4" y="320.0" width="33.8" height="18.0" rx="2" fill="#D9731A"/>
+  <rect x="444.6" y="320.0" width="2.6" height="18.0" rx="2" fill="#9DB6EF"/>
+  <rect x="449.4" y="320.0" width="8.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="460.4" y="320.0" width="2.6" height="18.0" rx="2" fill="#9DB6EF"/>
+  <rect x="465.2" y="320.0" width="8.7" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="476.2" y="320.0" width="2.6" height="18.0" rx="2" fill="#9DB6EF"/>
+  <rect x="481.0" y="320.0" width="8.9" height="18.0" rx="2" fill="#2B52D6"/>
+  <rect x="497.4" y="320.0" width="2.6" height="18.0" rx="2" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+  <path d="M 462.8 312.0 l 8 0 l -4 7 z" fill="#0F172A"/>
+  <line x1="501.1" y1="317.0" x2="501.1" y2="341.0" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="614.0" y="329.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">done at 94.8 ms</text>
+  <text x="614.0" y="343.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="start">17 tokens in 3 rounds</text>
+</svg>

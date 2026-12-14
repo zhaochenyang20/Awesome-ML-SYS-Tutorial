@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 384" role="img" aria-label="Under load the draft&#x27;s gain shrinks or holds on short inputs and grows on long meetings">
+  <rect width="800" height="384" fill="#F8FAFC"/>
+  <text x="24.0" y="30.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0F172A" text-anchor="start">Draft throughput gain by requests served at once</text>
+  <text x="24.0" y="50.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start">Requests per second with the draft divided by without it</text>
+  <line x1="74.0" y1="313.6" x2="520.0" y2="313.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="317.6" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="end">1.0x</text>
+  <line x1="74.0" y1="231.6" x2="520.0" y2="231.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="235.6" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="end">2.0x</text>
+  <line x1="74.0" y1="149.6" x2="520.0" y2="149.6" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="64.0" y="153.6" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="end">3.0x</text>
+  <text x="74.0" y="350.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">1</text>
+  <text x="148.3" y="350.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">2</text>
+  <text x="222.7" y="350.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">4</text>
+  <text x="297.0" y="350.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">8</text>
+  <text x="371.3" y="350.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">16</text>
+  <text x="445.7" y="350.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">32</text>
+  <text x="520.0" y="350.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">64</text>
+  <text x="297.0" y="370.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748B" text-anchor="middle">Requests at once</text>
+  <line x1="74.0" y1="313.6" x2="520.0" y2="313.6" stroke="#64748B" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="80.0" y="329.6" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">no gain</text>
+  <path d="M74.0 258.7 L148.3 270.1 L222.7 281.6 L297.0 293.1 L371.3 302.1 L445.7 313.6 L520.0 316.1" fill="none" stroke="#2B52D6" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="74.0" cy="258.7" r="4" fill="#2B52D6"/>
+  <circle cx="148.3" cy="270.1" r="4" fill="#2B52D6"/>
+  <circle cx="222.7" cy="281.6" r="4" fill="#2B52D6"/>
+  <circle cx="297.0" cy="293.1" r="4" fill="#2B52D6"/>
+  <circle cx="371.3" cy="302.1" r="4" fill="#2B52D6"/>
+  <circle cx="445.7" cy="313.6" r="4" fill="#2B52D6"/>
+  <circle cx="520.0" cy="316.1" r="4" fill="#2B52D6"/>
+  <text x="530.0" y="320.1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">Qwen3-ASR, SeedTTS English 0.97x</text>
+  <path d="M74.0 199.6 L222.7 143.9 L371.3 107.0" fill="none" stroke="#D9731A" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="74.0" cy="199.6" r="4" fill="#D9731A"/>
+  <circle cx="222.7" cy="143.9" r="4" fill="#D9731A"/>
+  <circle cx="371.3" cy="107.0" r="4" fill="#D9731A"/>
+  <text x="381.3" y="111.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start">MOSS-TD, long meetings 3.52x</text>
+  <path d="M74.0 243.1 L371.3 245.5" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="74.0" cy="243.1" r="4" fill="#94A3B8"/>
+  <circle cx="371.3" cy="245.5" r="4" fill="#94A3B8"/>
+  <text x="381.3" y="240.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">Qwen3-Omni, LibriSpeech 1.83x</text>
+  <path d="M74.0 230.8 L371.3 258.7" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="74.0" cy="230.8" r="4" fill="#94A3B8"/>
+  <circle cx="371.3" cy="258.7" r="4" fill="#94A3B8"/>
+  <text x="381.3" y="261.7" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">MiniCPM-o, MT-Bench 1.67x</text>
+  <path d="M74.0 261.1 L297.0 266.9 L371.3 272.6 L520.0 284.1" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="74.0" cy="261.1" r="4" fill="#94A3B8"/>
+  <circle cx="297.0" cy="266.9" r="4" fill="#94A3B8"/>
+  <circle cx="371.3" cy="272.6" r="4" fill="#94A3B8"/>
+  <circle cx="520.0" cy="284.1" r="4" fill="#94A3B8"/>
+  <text x="530.0" y="288.1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">CosyVoice3 LM 1.36x</text>
+</svg>
