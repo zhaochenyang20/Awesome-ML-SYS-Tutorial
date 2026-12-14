@@ -253,3 +253,18 @@ The "A live demo of the reference profile" section of the [Full-Duplex Guide](ht
 ### Acknowledgments
 
 The `tts_start` path landed in [sgl-project/sglang-omni#4428](https://github.com/sgl-project/sglang-omni/pull/4428). We thank everyone who contributed to it: Jingwen Gu, Yuhao Chen, Jiaxin Deng, Wenyao Gao, Jiadong Guo, Jeffero Qu, Junnan Li, Qun Lou, Jiaxian Luo, Jinyan Su, Xuesong Ye, Wilson Zheng, Chenyang Zhao.
+
+## Citation
+
+If you use SGLang-Omni in your research, please cite our [technical overview](https://www.sglang.io/blog/spg-topology).
+
+```bibtex
+@misc{sglangomni2026,
+  title        = {{SGLang Omni}: High-Performance Multi-Stage Pipeline Framework for Omni Models},
+  author       = {{SGLang-Omni Team}},
+  year         = {2026},
+  month        = oct,
+  howpublished = {\url{https://www.sglang.io/blog/spg-topology}},
+  note         = {Code: \url{https://github.com/sgl-project/sglang-omni}}
+}
+```
