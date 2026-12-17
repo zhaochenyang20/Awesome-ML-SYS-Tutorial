@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="960" height="456" role="img" aria-labelledby="title desc"><title id="title">One recording, two requests</title><desc id="desc">The same 120 frames become 15 or 60 prompt positions. Both requests go through the same model. Text passes through the vocoder; complete audio frames are decoded to speech.</desc>
+<rect x="0" y="0" width="960" height="456" rx="14" fill="#f8fafc"/>
+<g font-family="Arial, sans-serif">
+<text x="32" y="40" text-anchor="start" font-size="23" font-weight="bold" fill="#192e46">One recording, two requests</text>
+<text x="32" y="71" text-anchor="start" font-size="17" font-weight="normal" fill="#455972">Eight seconds of audio at 15 frames per second. Counts exclude text and control tokens.</text>
+<text x="182" y="116" text-anchor="middle" font-size="19" font-weight="bold" fill="#192e46">preprocessing</text>
+<text x="493" y="116" text-anchor="middle" font-size="19" font-weight="bold" fill="#192e46">tts_engine</text>
+<text x="796" y="116" text-anchor="middle" font-size="19" font-weight="bold" fill="#192e46">vocoder</text>
+<path d="M32 129H330" stroke="#cfdae6" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M374 129H612" stroke="#cfdae6" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M656 129H928" stroke="#cfdae6" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="374" y="147" width="238" height="264" rx="12" fill="#192e46"/>
+<text x="493" y="185" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff">ZONOS3-Small</text>
+<text x="493" y="212" text-anchor="middle" font-size="17" font-weight="normal" fill="#cbd8eb">48 shared layers</text>
+<path d="M393 277H593" stroke="#63798c" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="32" y="147" width="298" height="124" rx="10" fill="#e3ebf8"/>
+<text x="49" y="175" text-anchor="start" font-size="18" font-weight="bold" fill="#375b91">Transcription</text>
+<text x="49" y="202" text-anchor="start" font-size="17" font-weight="normal" fill="#192e46">120 frames / 8 per row</text>
+<rect x="50.0" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="54.3" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="58.6" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="62.9" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="67.2" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="71.5" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="75.8" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="80.1" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="84.4" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="88.69999999999999" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="93.0" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="97.3" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="101.6" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="105.9" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<rect x="110.19999999999999" y="217" width="3.15" height="13" rx="1" fill="#375b91"/>
+<text x="49" y="255" text-anchor="start" font-size="17" font-weight="bold" fill="#375b91">15 audio input rows</text>
+<path d="M336 212H366m-7 -5 7 5-7 5" stroke="#375b91" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="493" y="250" text-anchor="middle" font-size="18" font-weight="bold" fill="white">Sample text tokens</text>
+<path d="M620 212H648m-7 -5 7 5-7 5" stroke="#375b91" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="656" y="147" width="272" height="124" rx="10" fill="#e3ebf8"/>
+<text x="674" y="177" text-anchor="start" font-size="18" font-weight="bold" fill="#375b91">Forward text</text>
+<text x="674" y="215" text-anchor="start" font-size="20" font-weight="normal" fill="#192e46">“The last train</text>
+<text x="674" y="241" text-anchor="start" font-size="20" font-weight="normal" fill="#192e46">leaves at six.”</text>
+<rect x="32" y="287" width="298" height="124" rx="10" fill="#d8f0ea"/>
+<text x="49" y="315" text-anchor="start" font-size="18" font-weight="bold" fill="#087567">Voice reference</text>
+<text x="49" y="342" text-anchor="start" font-size="17" font-weight="normal" fill="#192e46">120 frames / 2 per row</text>
+<rect x="50.0" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="54.3" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="58.6" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="62.9" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="67.2" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="71.5" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="75.8" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="80.1" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="84.4" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="88.69999999999999" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="93.0" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="97.3" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="101.6" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="105.9" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="110.19999999999999" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="114.5" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="118.8" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="123.1" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="127.39999999999999" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="131.7" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="136.0" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="140.3" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="144.6" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="148.89999999999998" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="153.2" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="157.5" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="161.8" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="166.1" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="170.39999999999998" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="174.7" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="179.0" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="183.29999999999998" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="187.6" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="191.9" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="196.2" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="200.5" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="204.79999999999998" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="209.1" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="213.4" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="217.7" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="222.0" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="226.29999999999998" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="230.6" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="234.9" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="239.2" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="243.5" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="247.79999999999998" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="252.1" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="256.4" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="260.7" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="265.0" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="269.29999999999995" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="273.6" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="277.9" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="282.2" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="286.5" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="290.79999999999995" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="295.1" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="299.4" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<rect x="303.7" y="357" width="3.15" height="13" rx="1" fill="#087567"/>
+<text x="49" y="395" text-anchor="start" font-size="17" font-weight="bold" fill="#087567">60 audio input rows</text>
+<path d="M336 352H366m-7 -5 7 5-7 5" stroke="#087567" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="493" y="318" text-anchor="middle" font-size="18" font-weight="bold" fill="white">Sample audio codes</text>
+<text x="493" y="351" text-anchor="middle" font-size="16" font-weight="normal" fill="#cbd8eb">Assemble complete</text>
+<text x="493" y="373" text-anchor="middle" font-size="16" font-weight="normal" fill="#cbd8eb">codec frames</text>
+<path d="M620 352H648m-7 -5 7 5-7 5" stroke="#087567" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="656" y="287" width="272" height="124" rx="10" fill="#d8f0ea"/>
+<text x="674" y="317" text-anchor="start" font-size="18" font-weight="bold" fill="#087567">Decode frames</text>
+<text x="674" y="355" text-anchor="start" font-size="20" font-weight="normal" fill="#192e46">“The last train now</text>
+<text x="674" y="381" text-anchor="start" font-size="20" font-weight="normal" fill="#192e46">leaves at seven.”</text>
+<text x="32" y="439" text-anchor="start" font-size="16" font-weight="normal" fill="#455972">The speech request also supplies the new sentence to read aloud.</text>
+</g></svg>

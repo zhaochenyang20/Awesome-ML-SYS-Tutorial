@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 364" width="960" height="364" role="img" aria-labelledby="title desc"><title id="title">What happens as a batch shrinks</title><desc id="desc">The size-16 graph executes six padding rows. Exact-size graphs remove them.</desc>
+<rect x="0" y="0" width="960" height="364" rx="14" fill="#f8fafc"/>
+<g font-family="Arial, sans-serif">
+<text x="32" y="40" text-anchor="start" font-size="23" font-weight="bold" fill="#192e46">What happens as a batch shrinks</text>
+<rect x="32" y="62" width="17" height="17" rx="3" fill="#087567"/>
+<text x="57" y="76" text-anchor="start" font-size="16" font-weight="normal" fill="#455972">Live request</text>
+<rect x="188" y="62" width="17" height="17" rx="3" fill="#f5d2a9"/>
+<path d="M191 76l11 -11" stroke="#a35a19" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="214" y="76" text-anchor="start" font-size="16" font-weight="normal" fill="#455972">Padding</text>
+<text x="112" y="120" text-anchor="start" font-size="19" font-weight="bold" fill="#192e46">Replay size 16</text>
+<text x="546" y="120" text-anchor="start" font-size="19" font-weight="bold" fill="#192e46">Replay the exact size</text>
+<path d="M518 105V335" stroke="#cfdae6" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="163" text-anchor="start" font-size="17" font-weight="normal" fill="#455972">Step 1</text>
+<rect x="112" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="133" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="154" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="175" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="196" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="217" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="238" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="259" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="280" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="301" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="322" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="343" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="364" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="385" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="406" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="427" y="141" width="17" height="31" rx="3" fill="#f5d2a9"/>
+<path d="M430 165l11 -17" stroke="#a35a19" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="461" y="163" text-anchor="start" font-size="18" font-weight="bold" fill="#192e46">16</text>
+<rect x="546" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="567" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="588" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="609" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="630" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="651" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="672" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="693" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="714" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="735" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="756" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="777" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="798" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="819" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="840" y="141" width="17" height="31" rx="3" fill="#087567"/>
+<text x="895" y="163" text-anchor="start" font-size="18" font-weight="bold" fill="#192e46">15</text>
+<text x="32" y="210" text-anchor="start" font-size="17" font-weight="normal" fill="#455972">Step 2</text>
+<rect x="112" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="133" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="154" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="175" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="196" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="217" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="238" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="259" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="280" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="301" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="322" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="343" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="364" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="385" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="406" y="188" width="17" height="31" rx="3" fill="#f5d2a9"/>
+<path d="M409 212l11 -17" stroke="#a35a19" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="427" y="188" width="17" height="31" rx="3" fill="#f5d2a9"/>
+<path d="M430 212l11 -17" stroke="#a35a19" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="461" y="210" text-anchor="start" font-size="18" font-weight="bold" fill="#192e46">16</text>
+<rect x="546" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="567" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="588" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="609" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="630" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="651" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="672" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="693" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="714" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="735" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="756" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="777" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="798" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="819" y="188" width="17" height="31" rx="3" fill="#087567"/>
+<text x="895" y="210" text-anchor="start" font-size="18" font-weight="bold" fill="#192e46">14</text>
+<text x="32" y="257" text-anchor="start" font-size="17" font-weight="normal" fill="#455972">Step 3</text>
+<rect x="112" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="133" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="154" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="175" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="196" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="217" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="238" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="259" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="280" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="301" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="322" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="343" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="364" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="385" y="235" width="17" height="31" rx="3" fill="#f5d2a9"/>
+<path d="M388 259l11 -17" stroke="#a35a19" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="406" y="235" width="17" height="31" rx="3" fill="#f5d2a9"/>
+<path d="M409 259l11 -17" stroke="#a35a19" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="427" y="235" width="17" height="31" rx="3" fill="#f5d2a9"/>
+<path d="M430 259l11 -17" stroke="#a35a19" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="461" y="257" text-anchor="start" font-size="18" font-weight="bold" fill="#192e46">16</text>
+<rect x="546" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="567" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="588" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="609" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="630" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="651" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="672" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="693" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="714" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="735" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="756" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="777" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<rect x="798" y="235" width="17" height="31" rx="3" fill="#087567"/>
+<text x="895" y="257" text-anchor="start" font-size="18" font-weight="bold" fill="#192e46">13</text>
+<path d="M112 286h379" stroke="#cfdae6" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="112" y="321" text-anchor="start" font-size="19" font-weight="bold" fill="#874c13">48 rows, including 6 padding rows</text>
+<path d="M546 286h379" stroke="#cfdae6" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="546" y="321" text-anchor="start" font-size="19" font-weight="bold" fill="#087567">42 rows, no padding</text>
+</g></svg>
