@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 461" width="960" height="461" role="img" aria-labelledby="title desc"><title id="title">The cost of turning off the prefill graph</title><desc id="desc">End-to-end wall time at concurrency four. The draft saves time for chat, but finishes 0.32 seconds later on ASR compared with the usual server.</desc>
+<rect x="0" y="0" width="960" height="461" rx="14" fill="#f8fafc"/>
+<g font-family="Arial, sans-serif">
+<text x="32" y="40" text-anchor="start" font-size="23" font-weight="bold" fill="#192e46">The cost of turning off the prefill graph</text>
+<text x="32" y="70" text-anchor="start" font-size="17" font-weight="normal" fill="#455972">Two H200s, four requests at a time. Total wall time in seconds, lower is better.</text>
+<path d="M277 110V412" stroke="#cfdae6" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="277" y="437" text-anchor="middle" font-size="16" font-weight="normal" fill="#455972">0</text>
+<path d="M417 110V412" stroke="#cfdae6" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="417" y="437" text-anchor="middle" font-size="16" font-weight="normal" fill="#455972">10</text>
+<path d="M557 110V412" stroke="#cfdae6" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="557" y="437" text-anchor="middle" font-size="16" font-weight="normal" fill="#455972">20</text>
+<path d="M697 110V412" stroke="#cfdae6" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="697" y="437" text-anchor="middle" font-size="16" font-weight="normal" fill="#455972">30</text>
+<path d="M837 110V412" stroke="#cfdae6" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="837" y="437" text-anchor="middle" font-size="16" font-weight="normal" fill="#455972">40</text>
+<text x="32" y="108" text-anchor="start" font-size="19" font-weight="bold" fill="#192e46">100 chat prompts</text>
+<text x="32" y="150" text-anchor="start" font-size="17" font-weight="normal" fill="#192e46">No draft, eager prefill</text>
+<rect x="277" y="129" width="561.68" height="29" rx="3" fill="#8899af"/>
+<text x="849.68" y="150" text-anchor="start" font-size="17" font-weight="bold" fill="#192e46">40.12</text>
+<text x="32" y="189" text-anchor="start" font-size="17" font-weight="normal" fill="#192e46">No draft, prefill graph</text>
+<rect x="277" y="168" width="447.3" height="29" rx="3" fill="#5373a2"/>
+<text x="735.3" y="189" text-anchor="start" font-size="17" font-weight="bold" fill="#192e46">31.95</text>
+<text x="32" y="228" text-anchor="start" font-size="17" font-weight="bold" fill="#087567">DFlash2, eager prefill</text>
+<rect x="277" y="207" width="369.18" height="29" rx="3" fill="#087567"/>
+<text x="657.1800000000001" y="228" text-anchor="start" font-size="17" font-weight="bold" fill="#087567">26.37</text>
+<text x="32" y="273" text-anchor="start" font-size="19" font-weight="bold" fill="#192e46">200 ASR clips</text>
+<text x="32" y="315" text-anchor="start" font-size="17" font-weight="normal" fill="#192e46">No draft, eager prefill</text>
+<rect x="277" y="294" width="555.8" height="29" rx="3" fill="#8899af"/>
+<text x="843.8" y="315" text-anchor="start" font-size="17" font-weight="bold" fill="#192e46">39.70</text>
+<text x="32" y="354" text-anchor="start" font-size="17" font-weight="normal" fill="#192e46">No draft, prefill graph</text>
+<rect x="277" y="333" width="333.48" height="29" rx="3" fill="#5373a2"/>
+<text x="621.48" y="354" text-anchor="start" font-size="17" font-weight="bold" fill="#192e46">23.82</text>
+<text x="32" y="393" text-anchor="start" font-size="17" font-weight="bold" fill="#087567">DFlash2, eager prefill</text>
+<rect x="277" y="372" width="337.96" height="29" rx="3" fill="#087567"/>
+<text x="625.96" y="393" text-anchor="start" font-size="17" font-weight="bold" fill="#087567">24.14</text>
+</g></svg>

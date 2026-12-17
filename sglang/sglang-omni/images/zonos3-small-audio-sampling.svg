@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">Checking the shortlist for one audio codebook</title>
+  <desc id="desc">Use short keys to choose 256 of 4,096 ordinary codes. If any omitted score beats a retained score, repeat selection with full keys. Both paths return the exact ranking to the sampler.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#526985"/>
+    </marker>
+  </defs>
+  <rect width="960" height="430" rx="14" fill="#f8fafc"/>
+  <g font-family="Arial, sans-serif" fill="#192e46" font-size="18">
+    <text x="30" y="39" font-size="24" font-weight="bold">Checking the shortlist for one audio codebook</text>
+    <g fill="none" stroke="#526985" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M224 108H262"/>
+      <path d="M486 108H524"/>
+      <path d="M625 153V180H242V215"/>
+      <path d="M800 153V215"/>
+      <path d="M242 292V313H335V338"/>
+      <path d="M712 292V313H625V338"/>
+    </g>
+    <g text-anchor="middle">
+      <rect x="30" y="70" width="194" height="76" rx="9" fill="#e4ecf7"/>
+      <text x="127" y="102" font-weight="bold">4,096 scores</text>
+      <text x="127" y="126">Ordinary codes</text>
+      <rect x="266" y="70" width="220" height="76" rx="9" fill="#e4ecf7"/>
+      <text x="376" y="102" font-weight="bold">Keep 256 codes</text>
+      <text x="376" y="126">Use short keys</text>
+      <rect x="528" y="63" width="402" height="90" rx="9" stroke="#5373a2" fill="#fff"/>
+      <text x="729" y="101" font-weight="bold">Does the best omitted score</text>
+      <text x="729" y="126" font-weight="bold">beat the lowest retained score?</text>
+      <text x="273" y="204" fill="#087567" font-weight="bold">No</text>
+      <text x="833" y="192" fill="#934719" font-weight="bold">Yes</text>
+      <rect x="30" y="219" width="424" height="73" rx="9" fill="#d8f2ed"/>
+      <text x="242" y="249" font-weight="bold">Rerank the 256 survivors</text>
+      <text x="242" y="274">Use the original scores to break coarse ties</text>
+      <rect x="494" y="219" width="436" height="73" rx="9" fill="#fce9d8"/>
+      <text x="712" y="249" font-weight="bold">Repeat selection over all 4,096 codes</text>
+      <text x="712" y="274">Use full-width keys to recover the top 256</text>
+      <rect x="132" y="342" width="696" height="68" rx="9" fill="#192e46"/>
+      <text x="480" y="370" fill="#fff" font-weight="bold">Same ranked candidates</text>
+      <text x="480" y="395" fill="#fff">Check special codes, apply top-k and top-p, then draw one code</text>
+    </g>
+  </g>
+</svg>
