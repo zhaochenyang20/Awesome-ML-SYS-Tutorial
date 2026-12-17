@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Voice cloning throughput gains</title>
+  <desc id="desc">At concurrency 16, non-streaming and streaming gains were 12.66% and 13.62% on two H100s, and 14.43% and 14.71% on one H200.</desc>
+  <rect width="960" height="360" rx="14" fill="#f8fafc"/>
+  <g font-family="Arial, sans-serif" fill="#192e46" font-size="18">
+    <text x="32" y="40" font-size="24" font-weight="bold">Voice cloning throughput gains</text>
+    <text x="32" y="70" fill="#455972">SeedTTS English · 16 concurrent requests · BF16</text>
+    <rect x="180" y="94" width="16" height="16" rx="3" fill="#5373a2"/>
+    <text x="205" y="109">Non-streaming</text>
+    <rect x="375" y="94" width="16" height="16" rx="3" fill="#087567"/>
+    <text x="400" y="109">Streaming</text>
+    <path d="M180 126V304 M340 126V304 M500 126V304 M660 126V304 M820 126V304" stroke="#cfdae6"/>
+    <g text-anchor="middle" fill="#455972" font-size="16">
+      <text x="180" y="333">0%</text>
+      <text x="340" y="333">4%</text>
+      <text x="500" y="333">8%</text>
+      <text x="660" y="333">12%</text>
+      <text x="820" y="333">16%</text>
+    </g>
+    <g font-weight="bold">
+      <text x="32" y="171">2 × H100</text>
+      <text x="32" y="268">1 × H200</text>
+      <rect x="180" y="132" width="506.4" height="30" rx="3" fill="#5373a2"/>
+      <text x="698.4" y="154" fill="#5373a2">+12.66%</text>
+      <rect x="180" y="168" width="544.8" height="30" rx="3" fill="#087567"/>
+      <text x="736.8" y="190" fill="#087567">+13.62%</text>
+      <rect x="180" y="229" width="577.2" height="30" rx="3" fill="#5373a2"/>
+      <text x="769.2" y="251" fill="#5373a2">+14.43%</text>
+      <rect x="180" y="265" width="588.4" height="30" rx="3" fill="#087567"/>
+      <text x="780.4" y="287" fill="#087567">+14.71%</text>
+    </g>
+  </g>
+</svg>

@@ -4,7 +4,7 @@
 
 Suppose you've recorded a station announcement: “The last train leaves at six.” Then the schedule changes. ZONOS3-Small can transcribe the original announcement and use the same recording to read the correction in your voice: “The last train now leaves at seven.”
 
-Together with Zyphra, we've added support for ZONOS3-Small to [SGLang-Omni](https://github.com/sgl-project/sglang-omni). Both requests run on the same checkpoint, through the same OpenAI-compatible server. The model fits on one H200 or two H100s in BF16. On the English SeedTTS voice cloning benchmark, a single H200 completed **8.38 streaming requests per second** with 16 requests in flight.
+Together with Zyphra, we've added support for ZONOS3-Small to [SGLang-Omni](https://github.com/sgl-project/sglang-omni). Both requests run on the same checkpoint, through the same OpenAI-compatible server. The model fits on one H200 or two H100s in BF16. On the English SeedTTS voice cloning benchmark, our optimizations raised streaming throughput by **14.71% on one H200** and **13.62% on two H100s** with 16 requests in flight.
 
 The same recording takes up four times as many positions in the prompt for voice cloning as it does for transcription. The two responses also stream differently. The server can forward text as the model writes it, but it needs codes from ten different steps to reconstruct the first audio frame.
 
@@ -95,49 +95,61 @@ Path("correction.wav").write_bytes(response.content)
 
 Play `correction.wav` alongside the original. To start playback before the full response arrives, use [streaming PCM](https://github.com/sgl-project/sglang-omni/blob/main/docs/basic_usage/tts.md) with `"stream": true` and `"response_format": "pcm"`.
 
-## Optimizing voice cloning end to end
+## Five ways to speed up voice cloning
 
-We used the English SeedTTS set to measure the full path from a reference recording and new text to synthesized speech. At 16 concurrent requests, a decode step often has only a handful of rows for each expert. Even a single unnecessary row goes through all 48 layers.
+Every time the engine generates a row, it runs all 48 layers and samples ten audio codes. A few extra operations in one layer can add up over a sentence. We measured the effect of each change on complete voice cloning requests, including audio preprocessing and waveform synthesis.
 
-| Where the time goes | What we changed |
+| Part of the decode loop | What we changed |
 |---|---|
-| Preparing the next input | Fuse the three embedding lookups and write straight to the request's slot |
-| Choosing experts | Rank one row per GPU program and normalize the eight selected weights once |
-| Running experts | Use wider output tiles for small BF16 batches |
-| Mixing earlier layers | Reduce the entire 2,560-element row at once and fold in the residual addition |
-| Replaying a shrinking batch | Capture each batch size from 9 through 16 |
+| Row preparation and feedback | Copy complete rows in one pass and fuse three embedding lookups |
+| Expert routing and execution | Rank experts one row at a time and tune matrix tiles for small batches |
+| Block AttnRes | Reuse values across reductions and fold in the residual addition |
+| Audio sampling | Check a shortlist of 256 codes before sorting it at full precision |
+| CUDA Graph replay | Capture more batch sizes as requests finish |
 
-### 1. Three lookups for an eleven-column row
+### 1. Copying a complete row and preparing the next input
 
-The model stores ten audio IDs and one text ID per row. The vocoder needs all ten audio columns, but only codebooks 0 and 1 feed back into the language model. Even on a text step those two columns matter: each has a learned embedding for the audio padding ID.
+Look back at row 9 in the diagram. The ten codes belong to ten different frames, but the engine can store them together. Once all ten codebooks have passed the reference prefix, a row containing only ordinary audio codes needs just one list copy. At the start and end of a span, the runner still checks each column for padding, reference codes and end markers. When two requests share a sample for voice guidance, each keeps its own copy.
 
-We replaced separate lookups and additions with one Triton kernel. It reads the text embedding first, adds the two audio embeddings in order in FP32, then writes the BF16 result directly to the request's slot. That slot stays put even as requests enter and leave the batch.
+On one H200, this change took streaming throughput from 8.41 to 8.53 requests/s (+1.45%). On two H100s, the streaming difference fell within run-to-run variation and p99 completion time rose from 3.71 to 4.19 seconds in that comparison.
 
-### 2. One router program per row
+The vocoder eventually needs every audio code. The language model needs just three lookups for the next step, one for text and one each for codebooks 0 and 1. Even on a text step, the two audio padding IDs have learned embeddings.
 
-The original router assigned 16 rows to one Triton program, a unit of work on the GPU. With 14 rows ready, a single program had to rank all 14 sets of 256 experts. The new kernel launches 14 programs with two warps each.
+One Triton kernel reads the text embedding, adds the two audio embeddings in order in FP32 and writes the BF16 result directly to the request's slot. The runner reuses row buffers and a vector of ones for advancing generation counters as the batch changes.
 
-The router subtracts a balancing bias to pick the eight experts, then uses the original scores to weight them. Previously it normalized all 256 weights, picked eight and normalized those eight again. The first denominator cancels out in the second division, so we removed the first normalization.
+### 2. Choosing eight experts out of 256
 
-On one H200, the one-row router together with an earlier change to reuse audio row buffers took streaming throughput from 7.32 to 7.68 requests/s. That measurement predates the normalization change.
+Each of the 47 MoE layers makes this choice for every row. The original router assigned 16 rows to one Triton program, a unit of work on the GPU. With 14 rows ready, one program ranked all 14 sets of experts. We now launch 14 programs with two warps each.
 
-### 3. Expert matrix multiplies at small batches
+The router uses two scores for each expert. It subtracts a balancing bias to decide who gets work, then uses the original score to decide how much each winner contributes. For finite adjusted scores, we encode the score and expert ID in a single sort key. If two scores tie, the smaller ID wins.
 
-Sixteen rows produce just 128 expert assignments per layer. Even if every assignment goes to a different expert, half the experts sit idle. The active experts often have only one or two rows to process.
+We can skip a normalization step. Dividing all 256 weights by their sum has no effect once we divide the eight selected weights by their own sum. The kernel reloads just the eight original scores for the selected experts. On two H100s, this change alone raised non-streaming throughput from 9.47 to 9.67 requests/s (+2.08%). A separate kernel normalizes the router input in a single read for small BF16 batches, accumulating in FP32.
 
-For 8 to 32 BF16 rows, we tuned `FusedMoE` to compute 64 output columns per tile with two pipeline stages. In a direct comparison on one H200, throughput rose 0.64% for non-streaming and 1.76% for streaming.
+Sixteen rows give us 128 expert assignments per layer. Even if every assignment goes to a different expert, half the experts sit idle. For 8 to 32 BF16 rows on one H200, we tuned `FusedMoE` to compute 64 output columns per tile with two pipeline stages. Streaming throughput rose 1.76% in the direct comparison. On two H100s the local matrices have a different shape. The same tile width improved non-streaming throughput by 1.10%, while streaming throughput stayed within run-to-run variation.
 
-On two H100s the local expert matrices have a different shape. The same tile width improved non-streaming throughput by 1.10%. Streaming throughput stayed within the variation between identical runs, and the 99th-percentile completion time rose from 3.79 to 4.20 seconds.
+### 3. Reusing values in block AttnRes
 
-### 4. Mixing a full residual row
+ZONOS3-Small groups four layers into a block. Each sublayer learns how much to draw from completed blocks and from the running sum in the current block. This is block attention over residuals, or block AttnRes.
 
-ZONOS3-Small groups four layers into a block. Each sublayer learns how much to draw from the completed blocks and the running sum in the current block. This is block attention over residuals, or block AttnRes.
+The completed blocks stay fixed while the current block runs. We compute their contributions for several sublayers together. The kernel reads each 2,560-element row in ten tiles of 256 values to calculate the weights, then uses those values again to form the weighted sum. For batches of 8 to 16 decode rows, it keeps the first five tiles in BF16 between passes. That saves half the second pass's tile loads. On two H100s, streaming throughput rose 1.17% in this comparison.
 
-While a block is in progress, the completed blocks don't change. We can compute their contribution for several sublayers together. The running sum changes at every sublayer, so the cost of mixing it in repeats throughout the model.
+The running sum changes at every sublayer. For that part of the computation, we replaced five 512-element chunks with one 4,096-element reduction, masking off entries beyond 2,560. This took streaming throughput from 8.35 to 8.58 requests/s on two H100s. We also fused the residual addition into the mixing kernel, rounding the updated sum to BF16 before normalization.
 
-We replaced five 512-element chunks with one 4,096-element reduction, masking off the entries beyond 2,560. On two H100s this moved streaming throughput from 8.35 to 8.58 requests/s. We then fused the residual addition into the mixing kernel. It rounds the updated sum to BF16 before normalization and saves it for the next sublayer.
+### 4. Ranking audio codes with a checked shortlist
 
-### 5. Why the GPU runs 16 rows for 13 requests
+With 16 requests generating speech, a single step can produce 16 × 10 × 4,096 = **655,360 ordinary code scores**. The sampler needs to find the leading candidates in each codebook while preserving their exact order, including ties.
+
+![For one codebook, shortlist 256 of 4,096 codes. If an omitted score beats the lowest retained score, repeat selection over all codes with full keys. Otherwise rerank the shortlist. Both paths feed the same sampler.](images/zonos3-small-audio-sampling.svg)
+
+For BF16 audio logits with soft capping and a 256-candidate buffer, the kernel first packs a coarse score and the code ID into a short key. It then checks the boundary using the original scores. Could the best discarded code beat the weakest survivor? If so, the kernel repeats selection with full-width keys over all 4,096 codes. Equal scores favor the lower ID in both paths.
+
+When the shortlist passes the check, the kernel measures the range of its encoded scores. If that range fits in 24 bits, the kernel sorts the 256 entries with 32-bit keys. The remaining eight bits preserve the order of ties. Wider differences trigger a full-width sort of the shortlist.
+
+The sampler masks padding and only considers the end-of-audio code if it can enter the ranked set. It applies the request's top-k and top-p settings, then carries the winning code ID through the final reduction. For codebooks with a repetition penalty, one vector update removes the outgoing code and adds the incoming one. If the same code leaves and enters, its count stays unchanged.
+
+These changes had smaller individual effects than the router work. In the H200 streaming tests, updating both ends of the repetition window together added 0.66%, while the shortlist alone changed throughput by −0.03%, within run-to-run variation.
+
+### 5. Keeping CUDA Graphs close to the live batch size
 
 A CUDA Graph records a sequence of GPU operations for a fixed batch size. Suppose the server has graphs for 12 and 16 rows. We start with 16 requests and one finishes after each step. With 15, then 14, then 13 requests left, the server still replays the 16-row graph. Across those three steps, the GPU processes six rows of padding.
 
@@ -147,28 +159,30 @@ A CUDA Graph records a sequence of GPU operations for a fixed batch size. Suppos
 
 On one H200, adding sizes 14 and 15 reduced non-streaming p99 completion time from 4.71 to 3.81 seconds in that comparison. Adding sizes 9, 10, 11 and 13 later raised streaming throughput from 8.29 to 8.38 requests/s. The two-H100 launcher selects a common set of sizes for both ranks. Extra graph captures can increase startup time and memory use.
 
-## Performance
+## Voice cloning performance
 
-We ran 1,088 English SeedTTS voice cloning requests per pass at client concurrency 16, with three passes per mode. Each row reports the last benchmark for that layout. The two H100s serve one model together. None of these runs used speculative decoding. **Streaming p99 measures time to the end of the response**, not time to first audio.
+We tested English SeedTTS voice cloning at 16 concurrent requests. One H200 held the BF16 model. On two H100s, the GPUs split one model with tensor parallelism. Both configurations generated speech without speculative decoding.
 
-| Hardware | Mode | Requests/s | p99 completion | Filtered WER | Speaker similarity |
-|---|---|---:|---:|---:|---:|
-| 1 H200 | Non-streaming | 8.555 | 3.93 s | 1.54% to 1.93% | 64.81 |
-| 1 H200 | Streaming | 8.384 | 3.94 s | 1.54% to 1.93% | 64.98 |
-| 2 H100s | Non-streaming | 9.452 | 3.84 s | 1.69% to 1.87% | 64.53 |
-| 2 H100s | Streaming | 8.740 | 3.85 s | 1.55% to 1.65% | 64.71 |
+![Throughput gains at concurrency 16. Two H100s gained 12.66% non-streaming and 13.62% streaming. One H200 gained 14.43% non-streaming and 14.71% streaming.](images/zonos3-small-throughput.svg)
 
-We measured word error rate (WER) by transcribing synthesized speech and comparing it with the requested text. The table gives the range across passes after excluding samples with WER above 50%. With all samples included, the highest streaming WER was 2.34% on the H200 and 2.13% on the H100 pair. Higher speaker similarity means a closer match to the reference voice.
+The final benchmark summary reports the gains above for the optimized server. Each change in the preceding sections had its own comparison, so adding those percentages would give a misleading total.
 
-Streaming makes the vocoder run more often, on shorter pieces of audio. We capped each vocoder pass at 96 frames to reduce the buffers reserved for each stream. On one H200 that saved 724 MiB of peak memory in streaming mode, with throughput moving from 7.98 to 7.99 requests/s.
+We measured word error rate (WER) by transcribing the synthesized speech and comparing it with the requested text. The highest filtered WER in the final summary was **1.86% on two H100s** and **1.84% on one H200**. The filter excludes samples with WER above 50%. For context, in the separate run below, the highest unfiltered streaming WER on two H100s was 2.34%.
 
-### How much did the optimizations help?
+### Throughput and completion time
 
-We measured an earlier set of changes together on one H200. It included buffer reuse, one-row routing, fused embeddings, the first residual kernel and the first round of expert tuning. We ran the original and optimized servers on the same hardware.
+The last experiment measured the cost of allocating the counter increments on every step. We ran three passes of 1,088 requests per mode. The table shows the optimized server in that experiment. The percentage gains above come from the separate overall comparison.
 
-![In a paired H200 test, throughput went from 7.55 to 8.23 requests per second for non-streaming and from 7.35 to 8.02 for streaming.](images/zonos3-small-paired-throughput.svg)
+| Hardware | Mode | Requests/s | p99 completion |
+|---|---|---:|---:|
+| 2 H100s | Non-streaming | 9.828 | 3.58 s |
+| 2 H100s | Streaming | 8.963 | 3.61 s |
+| 1 H200 | Non-streaming | 8.703 | 3.73 s |
+| 1 H200 | Streaming | 8.517 | 3.96 s |
 
-*Later experiments, including the additional graph sizes, used different baselines. We don't have a paired run covering the entire set of changes.*
+Streaming p99 measures how long it took to finish the response. A listener can start playback much earlier, when the first chunk arrives.
+
+Streaming also makes the vocoder run more often on shorter pieces of audio. Capping each pass at 96 frames reduced peak memory by 724 MiB on one H200 in a separate test. Streaming throughput moved from 7.98 to 7.99 requests/s.
 
 ## Speculative decoding for text output
 
