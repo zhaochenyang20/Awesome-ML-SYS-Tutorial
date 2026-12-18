@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-labelledby="title desc">
+  <title id="title">How ten decode rows produce the first audio frame</title>
+  <desc id="desc">Time runs down the page. Each successive codebook starts one row later. The ten green cells on the diagonal make frame zero. Only codebooks zero and one supply audio embeddings for feedback.</desc>
+  <defs>
+    <pattern id="cell" patternUnits="userSpaceOnUse" x="130" y="106" width="65" height="31">
+      <rect width="61" height="27" rx="4" fill="#dce6f5"/>
+    </pattern>
+    <g id="first"><rect width="61" height="27" rx="4" fill="#087567"/><text x="30.5" y="19" fill="white" font-size="16" font-weight="bold">0</text></g>
+  </defs>
+  <rect width="960" height="476" rx="14" fill="#f8fafc"/>
+  <g font-family="Arial, sans-serif" font-size="17" fill="#192e46">
+    <text x="32" y="37" font-size="23" font-weight="bold">The first frame of synthesized speech</text>
+    <text x="32" y="87">Row</text>
+    <g text-anchor="middle">
+      <path d="M131 69V62H255V69" stroke="#375b9a" fill="none" stroke-width="2"/>
+      <text x="193" y="54" fill="#375b9a" font-size="14" dy="2">Audio feedback</text>
+      <text x="525" y="66" font-size="15">Codebook</text>
+      <text x="160" y="94">0</text><text x="225" y="94">1</text><text x="290" y="94">2</text><text x="355" y="94">3</text><text x="420" y="94">4</text><text x="485" y="94">5</text><text x="550" y="94">6</text><text x="615" y="94">7</text><text x="680" y="94">8</text><text x="745" y="94">9</text>
+      <text x="53" y="126">0</text><text x="53" y="157">1</text><text x="53" y="188">2</text><text x="53" y="219">3</text><text x="53" y="250">4</text><text x="53" y="281">5</text><text x="53" y="312">6</text><text x="53" y="343">7</text><text x="53" y="374">8</text><text x="53" y="405">9</text>
+      <path d="M130 106h65v31h65v31h65v31h65v31h65v31h65v31h65v31h65v31h65v31h65v31H130Z" fill="url(#cell)"/>
+      <use href="#first" x="130" y="106"/><use href="#first" x="195" y="137"/><use href="#first" x="260" y="168"/><use href="#first" x="325" y="199"/><use href="#first" x="390" y="230"/>
+      <use href="#first" x="455" y="261"/><use href="#first" x="520" y="292"/><use href="#first" x="585" y="323"/><use href="#first" x="650" y="354"/><use href="#first" x="715" y="385"/>
+      <text y="157" x="160">1</text>
+      <text x="160" y="188">2</text><text x="225" y="188">1</text>
+      <text x="160" y="219">3</text><text x="225" y="219">2</text><text x="290" y="219">1</text>
+      <text x="160" y="250">4</text><text x="225" y="250">3</text><text x="290" y="250">2</text><text x="355" y="250">1</text>
+      <text x="160" y="281">5</text><text x="225" y="281">4</text><text x="290" y="281">3</text><text x="355" y="281">2</text><text x="420" y="281">1</text>
+      <text x="160" y="312">6</text><text x="225" y="312">5</text><text x="290" y="312">4</text><text x="355" y="312">3</text><text x="420" y="312">2</text><text x="485" y="312">1</text>
+      <text x="160" y="343">7</text><text x="225" y="343">6</text><text x="290" y="343">5</text><text x="355" y="343">4</text><text x="420" y="343">3</text><text x="485" y="343">2</text><text x="550" y="343">1</text>
+      <text x="160" y="374">8</text><text x="225" y="374">7</text><text x="290" y="374">6</text><text x="355" y="374">5</text><text x="420" y="374">4</text><text x="485" y="374">3</text><text x="550" y="374">2</text><text x="615" y="374">1</text>
+      <text x="160" y="405">9</text><text x="225" y="405">8</text><text x="290" y="405">7</text><text x="355" y="405">6</text><text x="420" y="405">5</text><text x="485" y="405">4</text><text x="550" y="405">3</text><text x="615" y="405">2</text><text x="680" y="405">1</text>
+      <text x="595" y="160" fill="#54677d">Padding</text>
+    </g>
+    <path d="M780 399h20" stroke="#087567" stroke-width="2"/>
+    <text x="810" y="394" fill="#087567" font-weight="bold">Frame 0</text><text x="810" y="414" fill="#087567">complete</text>
+    <text x="32" y="453" fill="#455972">Each number is a frame index. Each cell holds one code from that frame.</text>
+  </g>
+</svg>
